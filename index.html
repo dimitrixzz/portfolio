@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dimitri de Macedo Seifert da Silva · Estudante de Ciência da Computação</title>
+<meta name="description" content="Portfólio de Dimitri de Macedo Seifert da Silva, estudante de Ciência da Computação na Unama (Belém, PA) em busca de estágio em desenvolvimento de software. Projetos, tecnologias e jornada de aprendizado.">
+<meta name="theme-color" content="#0A0C10">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Dimitri Macedo · Portfólio">
+<meta property="og:description" content="Estudante de Ciência da Computação em busca de estágio em desenvolvimento de software. Projetos, tecnologias e jornada.">
+<link rel="icon" href="assets/icone-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/icone.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icone-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/anim.css">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/celular.css" media="(max-width: 860px)">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Dimitri de Macedo Seifert da Silva","description":"Estudante de Ciência da Computação na Unama, em busca de estágio em desenvolvimento de software.","address":{"@type":"PostalAddress","addressLocality":"Belém","addressRegion":"PA","addressCountry":"BR"},"sameAs":["https://github.com/dimitrixzz","https://www.linkedin.com/in/dimitri-macedo-058358386/"]}
+</script>
+<script>
+/* Modo linear: telas pequenas, telas baixas ou movimento reduzido.
+   Nele a cena fixa vira uma lista normal e nada fica preso na tela. */
+(function () {
+  var d = document.documentElement;
+  d.classList.add("js");
+  var m = window.matchMedia("(max-width: 860px), (max-height: 760px), (prefers-reduced-motion: reduce)");
+  function a() { d.classList.toggle("linear", m.matches); }
+  a();
+  if (m.addEventListener) m.addEventListener("change", a); else m.addListener(a);
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<div class="prog" id="prog" aria-hidden="true"></div>
+
+<header class="topo" id="topo">
+  <div class="wrap topo-in">
+    <a class="logo" href="#inicio" id="logo">Dimitri Macedo</a>
+    <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button>
+    <nav aria-label="Principal">
+      <ul class="menu" id="menu">
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#tecnologias">Tecnologias</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#jornada">Jornada</a></li>
+        <li><a class="menu-cta" id="menu-cta" href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- Cena 1 · Abertura -->
+  <section class="hero" id="inicio" aria-labelledby="nome">
+    <div class="wrap hero-grid">
+      <div class="hero-txt">
+        <p class="disp" id="disp" data-fx="surgir"><span class="disp-ponto" aria-hidden="true"></span><span id="disp-txt">Disponível para estágio</span></p>
+        <h1 id="nome" data-fx="surgir" data-fx-atraso="150">Dimitri Macedo</h1>
+        <p class="papel" id="papel" data-fx="surgir" data-fx-atraso="450">Estudante de Ciência da Computação</p>
+        <p class="lead" id="frase" data-fx="surgir" data-fx-atraso="600"></p>
+        <div class="acoes" id="acoes" data-fx="surgir" data-fx-atraso="750"></div>
+      </div>
+      <figure class="hero-rede" id="hero-rede" aria-hidden="true"></figure>
+    </div>
+  </section>
+
+  <!-- Cena 2 · Projetos (o pico) -->
+  <section class="pico" id="projetos" data-fx-fixa data-fx-altura="5" data-fx-etapas="3" aria-labelledby="projetos-t">
+    <div class="fx-palco">
+      <div class="wrap pico-in">
+        <div class="pico-topo">
+          <h2 id="projetos-t">Projetos</h2>
+          <ol class="ticks" id="ticks" aria-hidden="true"></ol>
+        </div>
+        <div class="etapas" id="etapas"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cena 3 · Tecnologias -->
+  <section class="sec" id="tecnologias" aria-labelledby="tec-t">
+    <div class="wrap">
+      <div class="tec-topo">
+        <div>
+          <h2 id="tec-t" data-fx="subir">Tecnologias e conhecimentos</h2>
+          <p class="intro" data-fx="subir" data-fx-atraso="100">Sem porcentagens nem barras de nível. Aqui estão as tecnologias que já usei, ligadas aos projetos em que apareceram. O que ainda não virou projeto fica separado.</p>
+        </div>
+      </div>
+      <div class="rede-tec-caixa" id="rede-tec"></div>
+      <div class="cats" id="cats"></div>
+    </div>
+  </section>
+
+  <!-- Cena 4 · Sobre -->
+  <section class="sec sobre" id="sobre" aria-labelledby="sobre-t">
+    <div class="wrap sobre-grid">
+      <h2 id="sobre-t" data-fx="subir">Sobre mim</h2>
+      <div class="sobre-txt" id="sobre-txt" data-fx="subir" data-fx-atraso="100"></div>
+      <dl class="fatos" id="fatos" data-fx="subir" data-fx-atraso="200"></dl>
+    </div>
+  </section>
+
+  <!-- Cena 5 · Jornada -->
+  <section class="sec" id="jornada" aria-labelledby="jor-t">
+    <div class="wrap jor-grid">
+      <div class="jor-esq">
+        <h2 id="jor-t" data-fx="subir">Jornada de aprendizado</h2>
+        <p class="intro" id="jornada-txt" data-fx="subir" data-fx-atraso="100"></p>
+        <div class="estudo" id="estudo" data-fx="subir" data-fx-atraso="200"></div>
+      </div>
+      <ol class="trilha" id="trilha"></ol>
+    </div>
+  </section>
+
+  <!-- Cena 6 · Fechamento -->
+  <section class="fecho" id="contato" aria-labelledby="ct-t">
+    <div class="fecho-rede" id="fecho-rede" aria-hidden="true"></div>
+    <div class="wrap fecho-in">
+      <h2 id="ct-t" data-fx="subir">Vamos conversar</h2>
+      <p class="intro" id="ct-txt" data-fx="subir" data-fx-atraso="100"></p>
+      <p class="fecho-cta" data-fx="subir" data-fx-atraso="200"><a class="btn primario grande" id="mail" href="#">Enviar e-mail</a></p>
+      <p class="mail-linha" data-fx="subir" data-fx-atraso="260"><span id="mail-txt"></span> <button class="copiar" id="copiar" type="button">Copiar e-mail</button></p>
+      <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+      <ul class="links-sec" id="ct-links" data-fx="subir" data-fx-atraso="320"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap rodape-in">
+    <span id="rodape">© Dimitri de Macedo Seifert da Silva</span>
+    <nav class="rodape-links" id="rodape-links" aria-label="Links"></nav>
+  </div>
+</footer>
+
+<noscript>
+  <div class="semjs">
+    <p>Este portfólio precisa de JavaScript para exibir o conteúdo completo.</p>
+    <p>Dimitri de Macedo Seifert da Silva, estudante de Ciência da Computação em busca de estágio em desenvolvimento de software.
+    <a href="mailto:dimimacedo12@gmail.com">dimimacedo12@gmail.com</a> ·
+    <a href="https://github.com/dimitrixzz">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/dimitri-macedo-058358386/">LinkedIn</a></p>
+  </div>
+</noscript>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/celular.js"></script>
+<script src="js/anim.js" defer></script>
+</body>
+</html>

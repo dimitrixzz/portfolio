@@ -1,0 +1,106 @@
+/* Versão de celular. O index.html só aplica este arquivo até 860px de largura:
+   nada aqui chega ao computador. */
+html { scroll-padding-bottom: 88px; }
+.so-cel { display: block; }
+.logo { min-height: 44px; }
+h2 { font-size: min(2.25rem, calc((100vw - 2 * var(--gut)) / 9.6)); }
+
+/* ---------- abertura: o nome ocupa a largura da tela ---------- */
+.hero { padding-top: calc(var(--topo) + var(--s4)); padding-bottom: 0; }
+.hero h1 { font-size: min(7.5rem, calc((100vw - 2 * var(--gut)) / 4.55)); }
+.disp { margin-bottom: var(--s2); }
+.papel { font-size: 1rem; margin-top: 20px; }
+.lead { margin-top: var(--s2); font-size: 1.0625rem; line-height: 1.55; }
+.hero .acoes { margin-top: var(--s3); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 480px; }
+.hero .btn { padding: 0 6px; font-size: .875rem; gap: 6px; }
+.hero .btn.primario { grid-column: 1 / -1; min-height: 54px; font-size: var(--t1); }
+.hero-rede { max-width: 270px; cursor: pointer; }
+.hero-rede::after { content: ""; display: block; width: 1.5px; height: var(--s5); margin: var(--s1) auto 0; background: linear-gradient(transparent, var(--ac)); }
+@media (max-width: 345px) { .hero .btn svg { display: none; } }
+
+/* ---------- projetos: cartões que passam com o dedo ---------- */
+.linear .pico-topo { align-items: center; gap: 0; margin-bottom: var(--s3); }
+.pico-topo h2 { font-size: min(2.125rem, calc((100vw - 2 * var(--gut) - 122px) / 5.8)); }
+.passador { display: flex; margin-right: -14px; }
+.passador button { position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.passador button::before { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 11px; margin: -5.5px; border-radius: 50%; border: 1.5px solid var(--soft); transition: background .3s, border-color .3s, box-shadow .3s; }
+.passador button:not(:last-child)::after { content: ""; position: absolute; left: calc(50% + 10px); top: 50%; width: 24px; height: 1px; background: var(--ln2); }
+.passador button[aria-current="true"]::before { background: var(--ac); border-color: var(--ac); box-shadow: 0 0 0 5px rgba(224, 75, 63, .18); }
+
+.linear .etapas {
+  display: flex; align-items: flex-start; gap: var(--s2); margin: 0 calc(-1 * var(--gut)); padding: 0 var(--gut);
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gut); scrollbar-width: none;
+}
+.etapas::-webkit-scrollbar { display: none; }
+.linear .pico .fx-etapa {
+  flex: 0 0 min(420px, calc(100vw - 2 * var(--gut) - 20px)); display: block; margin: 0; scroll-snap-align: start; scroll-snap-stop: always;
+}
+.janela { box-shadow: none; }
+.janela img { height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: calc(50% + var(--lado, 0) * 50%) 50%; }
+/* a imagem corre um pouco dentro da moldura enquanto o cartão passa */
+.proj-txt { padding-top: var(--s3); opacity: calc(1 - var(--longe, 0) * .75); transform: translateX(calc(var(--lado, 0) * 36px)); }
+.proj-txt h3 { font-size: 1.75rem; }
+.proj-txt .desc { font-size: 1rem; }
+.fx-etapa .prob, .fx-etapa .func { display: none; }
+.fx-etapa.aberta .prob { display: block; }
+.fx-etapa.aberta .func { display: grid; }
+.fx-etapa .detalhes { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; margin-top: 6px; border: 0; background: none; color: var(--ink); font: 600 var(--t0)/1 var(--f-txt); cursor: pointer; }
+.detalhes::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border: solid var(--ac); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .3s var(--ease); }
+.detalhes[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(225deg); }
+.botoes .btn { flex: 1; padding: 0 12px; }
+
+/* ---------- a teia ---------- */
+.tec-topo { margin-bottom: var(--s2); }
+.cats { display: none; }
+.teia { max-width: 480px; margin: 0 calc(-1 * var(--gut)); }
+.teia svg { width: 100%; height: auto; -webkit-tap-highlight-color: transparent; }
+.tm-ln { fill: none; stroke: #4a5362; stroke-width: 1.4; stroke-dasharray: 1; transition: stroke .3s, opacity .3s; }
+.tm-ln.eu { stroke-dasharray: none; stroke: var(--ac); stroke-width: 1.8; }
+.tm-ln.solta { stroke-dasharray: 3 5; }
+.tm-ln.acende { stroke: var(--ac); stroke-width: 2.3; }
+.tm-ln.acende:not(.eu):not(.solta) { animation: tm-corre .6s var(--ease); }
+@keyframes tm-corre { from { stroke-dashoffset: 1; } }
+.tm-g { cursor: pointer; opacity: 0; transition: opacity .4s; outline: none; }
+.tm-g.surgiu { opacity: 1; }
+.tm-ln.apaga { opacity: .12; }
+.tm-g.surgiu.apaga { opacity: .22; }
+.tm-no { fill: var(--bg); stroke: var(--soft); stroke-width: 2; transition: stroke .3s, fill .3s; }
+.tm-g.proj .tm-no { stroke: var(--ink); }
+.tm-g.acende .tm-no { stroke: var(--ac); }
+.tm-g[aria-pressed="true"] .tm-no { fill: var(--ac); }
+.tm-anel { fill: none; stroke: var(--ac); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.teia.pronta:not(.tocada) .tm-anel { animation: disp-pulso 2.6s ease-out var(--d, 0s) infinite; }
+.tm-toque { fill: transparent; }
+.tm-g:focus-visible .tm-toque { stroke: var(--ac); stroke-width: 2; }
+.teia text { font: 500 15px var(--f-txt); fill: #c9ccd2; paint-order: stroke; stroke: var(--bg); stroke-width: 6px; stroke-linejoin: round; }
+.teia .proj text, .teia .nome { font: 800 15px var(--f-disp); fill: var(--ink); letter-spacing: .05em; text-transform: uppercase; }
+.teia .nome { font-size: 17px; }
+.teia .leg { font: 600 12px var(--f-txt); fill: var(--soft); letter-spacing: .1em; text-transform: uppercase; }
+.tm-eu { fill: var(--ac); }
+.tm-halo { fill: none; stroke: rgba(224, 75, 63, .5); }
+.tm-ponta { fill: var(--ac); }
+
+/* ---------- contato ao alcance do polegar ---------- */
+.barra-ct {
+  position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: flex; gap: 8px;
+  padding: 10px var(--gut) calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--bg); border-top: 1px solid var(--ln);
+  transform: translateY(100%); visibility: hidden; transition: transform .35s var(--ease), visibility 0s linear .35s;
+}
+.barra-ct.visivel { transform: none; visibility: visible; transition-delay: 0s; }
+.barra-ct .btn { min-height: 50px; }
+.barra-ct .btn:first-child { flex: 1; }
+.barra-ct .btn:hover { transform: none; }
+.fecho h2 { font-size: min(var(--t5), calc((100vw - 2 * var(--gut)) / 6.7)); }
+.fecho-cta { width: 100%; max-width: 420px; }
+.fecho-cta .btn { width: 100%; padding: 0 16px; }
+.copiar, .links-sec a { min-height: 44px; display: inline-flex; align-items: center; }
+.links-sec { gap: var(--s1) var(--s3); }
+.links-sec a { min-width: 44px; justify-content: center; }
+.ico { width: 44px; height: 44px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .teia *, .barra-ct, .detalhes::after { animation: none !important; transition: none !important; }
+  .janela img { object-position: 50% 50%; }
+  .proj-txt { transform: none; opacity: 1; }
+  .teia .tm-anel { opacity: 0; }
+}

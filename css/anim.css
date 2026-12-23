@@ -1,0 +1,6 @@
+/* Animações do portfólio: entrada suave e cena de projetos presa na tela. */
+[data-fx] { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+[data-fx].fx-em-cena { opacity: 1; transform: none; }
+[data-fx-fixa] { position: relative; }
+.fx-palco { position: sticky; top: 0; display: flex; height: 100vh; height: 100svh; overflow: hidden; }
+.fx-reduzido [data-fx] { opacity: 1; transform: none; transition: none; }

@@ -1,0 +1,113 @@
+/* ============================================================
+   CONTEÚDO DO PORTFÓLIO
+   Edite apenas este arquivo para atualizar textos, links e projetos.
+   Tudo que estiver entre [colchetes] é um espaço reservado.
+   Links vazios ("") não aparecem na página.
+   ============================================================ */
+const PORTFOLIO = {
+  nome: "Dimitri de Macedo Seifert da Silva",
+  nomeCurto: "Dimitri Macedo",
+  papel: "Estudante de Ciência da Computação",
+  disponibilidade: "Disponível para estágio", // aviso acima do nome (vazio oculta)
+  frase:
+    "Construo aplicações web e APIs, e estou aprofundando Java, Spring Boot e Docker para desenvolver sistemas cada vez mais completos.",
+
+  links: {
+    github: "https://github.com/dimitrixzz",
+    linkedin: "https://www.linkedin.com/in/dimitri-macedo-058358386/",
+    email: "dimimacedo12@gmail.com",
+    whatsapp: "5591982845271", // DDI + DDD + número, só dígitos (vazio oculta o botão e volta para o e-mail)
+    curriculo: "assets/Curriculo.pdf" // vazio oculta o botão
+  },
+
+  sobre: [
+    "Sou estudante de Ciência da Computação e estou construindo minha trajetória como desenvolvedor. Aprendo fazendo: escolho um problema, construo uma solução e depois volto para melhorar o que ficou confuso.",
+    "Já tive contato com HTML5, CSS3, JavaScript, Node.js, PHP e MySQL, e já trabalhei com APIs REST e operações CRUD. Agora estou aprofundando Java, Spring Boot e Docker para entender melhor como aplicações completas são organizadas.",
+    "Este portfólio mostra onde estou hoje e vai crescer junto comigo."
+  ],
+  fatos: [
+    { rotulo: "Nome", valor: "Dimitri de Macedo Seifert da Silva" },
+    { rotulo: "Formação", valor: "Ciência da Computação (cursando)" },
+    { rotulo: "Instituição", valor: "Unama" },
+    { rotulo: "Previsão de conclusão", valor: "2029" },
+    { rotulo: "Localização", valor: "Belém, Pará" }
+  ],
+
+  tecnologias: {
+    categorias: [
+      { nome: "Front-end", itens: ["HTML5", "CSS3", "JavaScript"] },
+      { nome: "Back-end", itens: ["Node.js", "PHP"] },
+      { nome: "Bancos de dados", itens: ["MySQL", "Bancos relacionais"] },
+      { nome: "APIs e integração", itens: ["APIs REST", "Operações CRUD"] }
+    ],
+    estudando: {
+      titulo: "Atualmente estudando",
+      itens: ["Java", "Spring Boot", "Docker", "Arquitetura de aplicações"],
+      nota: "Em aprendizado. Ainda não são tecnologias que domino."
+    }
+  },
+
+  projetos: [
+    {
+      titulo: "SmartStock",
+      subtitulo: "Sistema de gerenciamento de estoque",
+      status: "Projeto acadêmico",
+      descricao: "Aplicação web de gerenciamento de estoque, desenvolvida como projeto acadêmico.",
+      problema: "O SmartStock é o sistema perfeito para Pequenos Mercados e tende a resolver problemas como a falta de organização de produtos",
+      como: "Roda no próprio computador de quem usa, com o XAMPP (servidor e banco MySQL na máquina). Não fica na internet: é para uso interno e privado, como o estoque de um pequeno mercado, ao contrário dos meus outros projetos, que são sites públicos. Por isso não tem demonstração online.",
+      funcionalidades: ["Autenticação de usuários", "Cadastro de produtos", "Integração com banco de dados"],
+      tecnologias: ["HTML", "CSS", "PHP", "MySQL", "XAMPP"],
+      imagem: "assets/smartstock.png", // sem o arquivo, o card mostra as iniciais
+      imagemCelular: "assets/smartstock-cel.webp", // opcional: versão leve, usada só no celular
+      legenda: "Protótipo de interface", // opcional: aparece sob a imagem
+      repositorio: "https://github.com/dimitrixzz/smart",
+      demo: ""
+    },
+    {
+      titulo: "Latemia",
+      subtitulo: "Site para pet shop de banho e tosa",
+      status: "Site de demonstração",
+      descricao: "Site de uma página para o pet shop Late Mia, em Belém, com animações ligadas à rolagem da página e botões de agendamento pelo WhatsApp.",
+      problema: "Quem chega pelo Instagram ou pelo WhatsApp quer confiar o pet a alguém e agendar rápido. O site apresenta o pet shop, os serviços e o horário, e leva o visitante ao agendamento pelo WhatsApp.",
+      funcionalidades: [
+        "Animação do banho que acompanha a rolagem da página",
+        "Passo a passo de agendamento animado, em 3 etapas",
+        "Botões de WhatsApp com mensagem pronta e barra fixa no celular",
+        "Respeita a preferência por movimento reduzido"
+      ],
+      tecnologias: ["HTML", "CSS", "JavaScript"],
+      imagem: "assets/latemia.png", // sem o arquivo, o card mostra as iniciais
+      imagemCelular: "assets/latemia-cel.webp", // opcional: versão leve, usada só no celular
+      repositorio: "https://github.com/dimitrixzz/latemiapetshop",
+      demo: "https://latemiademo.vercel.app"
+    },
+    {
+      titulo: "Academia N1 Fitness",
+      subtitulo: "Site da academia no Jurunas, Belém",
+      status: "Site de demonstração",
+      descricao: "Site de uma página para a Academia N1 Fitness, no Jurunas, em Belém, com modalidades, endereço, horários e contato pelo WhatsApp.",
+      problema: "",
+      funcionalidades: [
+        "Apresentação das modalidades: musculação, running e fitdance",
+        "Endereço com link para o mapa e horários de funcionamento",
+        "Botões de WhatsApp e link para o Instagram da academia",
+        "Layout responsivo, pensado para celular"
+      ],
+      tecnologias: ["HTML", "CSS"],
+      imagem: "assets/n1-fitness.png", // sem o arquivo, o card mostra as iniciais
+      imagemCelular: "assets/n1-fitness-cel.webp", // opcional: versão leve, usada só no celular
+      repositorio: "https://github.com/dimitrixzz/n1-fitness",
+      demo: "https://n1demo.vercel.app"
+    }
+  ],
+
+  jornadaTexto: "Estou construindo a base aos poucos. Estes são os assuntos que estou estudando agora, sem prazos definidos.",
+  jornada: [
+    { titulo: "Java", texto: "Aprofundando a linguagem e a orientação a objetos." },
+    { titulo: "Spring Boot", texto: "Aprendendo a construir aplicações e APIs com o framework." },
+    { titulo: "Docker", texto: "Estudando containers para empacotar e executar aplicações." },
+    { titulo: "APIs e arquitetura", texto: "Organizando melhor as aplicações, a partir do que já fiz com Node.js e APIs REST." }
+  ],
+
+  contato: "Recrutador ou desenvolvedor? Conheça meus projetos e fale comigo. Terei prazer em responder."
+};
