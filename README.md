@@ -43,6 +43,17 @@ As animações são próprias e ficam em `css/anim.css` e `js/anim.js`. `data-fx
 - VS Code: extensão Live Server, botão direito em `index.html`, “Open with Live Server”.
 - Terminal: `npx serve` (precisa do Node.js) ou `python -m http.server 8000`, e abra `http://localhost:8000`.
 
+## Como rodar com Docker
+
+Com o Docker Desktop aberto, na pasta do projeto:
+
+```bash
+docker build -t portfolio .
+docker run --rm -d -p 8080:80 --name portfolio portfolio
+```
+
+Abra http://localhost:8080. Para parar: `docker stop portfolio`. Mudou algum arquivo do site? Pare e rode os dois comandos de novo.
+
 ## Publicar no GitHub
 
 1. Instale o Git (https://git-scm.com) e crie conta em https://github.com.

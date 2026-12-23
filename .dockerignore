@@ -1,0 +1,8 @@
+# Ignora tudo e libera só o que o site usa
+*
+!index.html
+!manifest.webmanifest
+!css
+!js
+!assets
+assets/.gitkeep

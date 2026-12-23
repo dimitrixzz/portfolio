@@ -1,0 +1,3 @@
+# O Docker é só para rodar no computador: a Vercel continua publicando o site estático
+Dockerfile
+.dockerignore
