@@ -74,7 +74,7 @@ const PORTFOLIO = {
       subtitulo: "Sistema de gerenciamento de estoque",
       status: "Projeto acadêmico",
       descricao: "Aplicação web de gerenciamento de estoque, desenvolvida como projeto acadêmico.",
-      problema: "O SmartStock é o sistema perfeito para Pequenos Mercados e tende a resolver problemas como a falta de organização de produtos",
+      problema: "Em pequenos mercados, é fácil perder a organização dos produtos. O SmartStock reúne o cadastro em um só lugar e tem login de usuários.",
       como: "Roda no próprio computador de quem usa, com o XAMPP (servidor e banco MySQL na máquina). Não fica na internet: é para uso interno e privado, como o estoque de um pequeno mercado, ao contrário dos meus outros projetos, que são sites públicos. Por isso não tem demonstração online.",
       funcionalidades: ["Autenticação de usuários", "Cadastro de produtos", "Integração com banco de dados"],
       tecnologias: ["HTML", "CSS", "PHP", "MySQL", "XAMPP"],
