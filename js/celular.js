@@ -3,7 +3,7 @@
    O conteúdo e a rede vêm de js/data.js, pelo js/main.js. */
 (function () {
   "use strict";
-  const { h, s, modelo, svgIcone, externo } = REDE;
+  const { h, s, modelo, ligado, svgIcone, externo, outros } = REDE;
   const D = PORTFOLIO;
   const $ = (id) => document.getElementById(id);
   const tela = matchMedia("(max-width: 860px)");
@@ -17,7 +17,7 @@
     const trilho = $("etapas"), cards = [...trilho.children];
     const ir = (i) => trilho.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: reduzido ? "auto" : "smooth" });
     const pontos = cards.map((c, i) => {
-      const b = h("button", { type: "button", "aria-label": D.projetos[i].titulo });
+      const b = h("button", { type: "button", "aria-label": outros[i].titulo });
       b.addEventListener("click", () => ir(i));
       return b;
     });
@@ -137,13 +137,7 @@
         atual = n && atual !== n ? n : null;
         if (n) caixa.classList.add("tocada");
         const a = atual;
-        // quais projetos participam da seleção
-        const projs = !a ? [] : a.proj !== undefined ? [a.proj] : a.tech ? a.tech.proj : [];
-        const vale = (x) => x.solta ? a.solta === x.solta
-          : x.ramo ? projs.includes(x.proj) && (!a.tech || a.tech === x.tech)
-          : x.tech ? a.tech ? a.tech === x.tech : projs.some((i) => x.tech.proj.includes(i))
-          : projs.includes(x.proj);
-        const pintar = (el, x) => { const v = !!a && vale(x); el.classList.toggle("acende", v); el.classList.toggle("apaga", !!a && !v); };
+        const pintar = (el, x) => { const v = !!a && ligado(a, x); el.classList.toggle("acende", v); el.classList.toggle("apaga", !!a && !v); };
         linhas.forEach((l) => pintar(l.el, l));
         nos.forEach((x) => { pintar(x.g, x); x.g.setAttribute("aria-pressed", String(x === a)); });
       }

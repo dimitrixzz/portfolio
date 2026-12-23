@@ -185,7 +185,41 @@ picture { display: contents; }
 }
 
 /* ============================================================
-   CENA 2 · PROJETOS (pico, cena fixa)
+   CENA 2 · PROJETO EM DESTAQUE
+   ============================================================ */
+.vit { padding: calc(var(--topo) + var(--s4)) 0 calc(var(--s6) + 4vw); border-top: 1px solid var(--ln); }
+.vit-t { margin-top: 14px; font-size: 3.25rem; text-transform: uppercase; }
+.vit-frase { margin-top: var(--s2); text-wrap: balance; color: var(--soft); }
+.vit figure { margin: 0; }
+.vit img { width: 100%; height: auto; }
+.vit .vit-capa { margin-top: var(--s4); }
+.vit .vit-video { margin-top: var(--s5); }
+.vit-video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.vit-sec { margin: var(--s6) 0 var(--s4); font: 800 var(--t2)/1.1 var(--f-disp); letter-spacing: -.01em; text-transform: uppercase; }
+.vit-passos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+.vit-img { border: 1px solid var(--ln2); border-radius: 8px; overflow: hidden; }
+.vit-passos h5 { display: flex; align-items: baseline; gap: 12px; margin: var(--s3) 0 0; font: 800 1.25rem/1.2 var(--f-disp); }
+.vit-n { color: var(--ac); }
+.vit-passos p { margin-top: 8px; font-size: 1rem; line-height: 1.55; color: var(--soft); }
+.vit-feito { margin: 0; }
+.vit-feito div { display: grid; grid-template-columns: minmax(0, 12em) 1fr; gap: var(--s2); padding: 18px 0; border-top: 1px solid var(--ln2); }
+.vit-feito div:last-child { border-bottom: 1px solid var(--ln2); }
+.vit-feito dt { font: 700 1.0625rem/1.5 var(--f-disp); }
+.vit-feito dd { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--soft); }
+@media (max-width: 860px) {
+  .vit { padding-bottom: calc(var(--s5) + 4vw); }
+  .vit-t { font-size: 2.25rem; }
+  .vit .vit-capa { margin-top: var(--s3); }
+  .vit-sec { margin: var(--s5) 0 var(--s3); }
+  .vit-passos { gap: var(--s3); }
+  .vit-passos h5 { margin-top: var(--s2); }
+  .vit-passos p { margin-top: 4px; }
+  .vit-feito div { grid-template-columns: 1fr; gap: 2px; padding: 14px 0; }
+}
+@media (max-width: 620px) { .vit-passos { grid-template-columns: 1fr; gap: var(--s4); } }
+
+/* ============================================================
+   CENA 2B · OUTROS PROJETOS (pico, cena fixa)
    ============================================================ */
 .pico { background: var(--sf); }
 .pico::before { /* corte diagonal na entrada */
@@ -305,16 +339,33 @@ picture { display: contents; }
 
 .rede-tec-caixa { margin: 0 0 var(--s5); }
 .rede-tec { width: 100%; height: auto; overflow: visible; }
-.rt-ln { fill: none; stroke: var(--ln2); stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s var(--ease) var(--d, 0s); }
+.rt-ln { fill: none; stroke: var(--ln2); stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s var(--ease) var(--d, 0s), opacity .3s ease, stroke .3s ease; }
 .rt-ln.eu { stroke: rgba(224, 75, 63, .8); }
 .rt-ln.solta { stroke: var(--ln2); opacity: .6; }
 .rt-no { fill: var(--bg); stroke: var(--soft); stroke-width: 1.5; opacity: 0; transition: opacity .6s ease var(--d, 0s); }
 .rt-no.proj { stroke: var(--ink); stroke-width: 2.2; }
 .rt-eu { fill: var(--ac); opacity: 0; transition: opacity .6s ease; }
 .rt-txt { font: 500 17px var(--f-txt); fill: var(--soft); opacity: 0; transition: opacity .6s ease var(--d, 0s); }
-.rt-txt.proj { font: 800 18px var(--f-disp); fill: var(--ink); letter-spacing: .06em; text-transform: uppercase; }
+.rt-txt.proj { paint-order: stroke; stroke: var(--bg); stroke-width: 8px; stroke-linejoin: round; font: 800 18px var(--f-disp); fill: var(--ink); letter-spacing: .06em; text-transform: uppercase; }
 .rt-txt.eu { fill: var(--ink); font: 800 18px var(--f-disp); letter-spacing: .08em; text-transform: uppercase; }
 .rt-txt.leg { font: 600 12px var(--f-txt); letter-spacing: .12em; text-transform: uppercase; }
+/* destaque: o que tem ligação acende, o resto apaga de leve */
+.rt-dica { margin-bottom: var(--s3); font-size: var(--t0); color: var(--soft); }
+@media (hover: none) { .rt-dica { display: none; } }
+.rt-g { cursor: pointer; outline: none; }
+.rt-area { fill: transparent; }
+.rt-marca { fill: none; stroke: var(--ac); stroke-width: 1.5; opacity: 0; transition: opacity .3s ease; }
+.rt-g .rt-no { transition: opacity .6s ease var(--d, 0s), fill .3s ease, stroke .3s ease; }
+.rt-g .rt-txt { transition: opacity .6s ease var(--d, 0s), fill .3s ease; }
+.rt-ln.acende { stroke: var(--ac); stroke-width: 2; opacity: 1; }
+.rt-ln.apaga { opacity: .2; }
+.rt-g.apaga .rt-txt { fill: #737985; } /* apaga pela cor: o contorno segue cobrindo os fios atrás do nome */
+.rt-g.apaga .rt-no { stroke: #565d69; }
+.rt-g.acende .rt-no { stroke: var(--ac); }
+.rt-g.acende .rt-txt { fill: var(--ink); }
+.rt-g[aria-pressed="true"] .rt-no { fill: var(--ac); }
+.rt-g[aria-pressed="true"] .rt-marca { opacity: 1; }
+.rt-g:focus-visible .rt-area { stroke: var(--ac); stroke-width: 1.5; }
 .rede-tec.in .rt-ln { stroke-dashoffset: 0; }
 .rede-tec.in .rt-no, .rede-tec.in .rt-eu, .rede-tec.in .rt-txt { opacity: 1; }
 
@@ -405,6 +456,7 @@ picture { display: contents; }
   .rt-ln, .fl-ln { stroke-dashoffset: 0 !important; transition: none !important; }
   .fl-no { opacity: 1 !important; transition: none !important; }
   .rt-no, .rt-eu, .rt-txt { opacity: 1 !important; transition: none !important; }
+  .rt-ln, .rt-marca { transition: none; }
   .ramos li::before { transform: scaleX(1) !important; transition: none !important; }
   * { scroll-behavior: auto !important; }
 }

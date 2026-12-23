@@ -25,7 +25,8 @@ portfolio/
 1. Abra `js/data.js`.
 2. Troque tudo que está entre `[colchetes]` e os links `seu-usuario`.
 3. Confira o nome em `nome` e `nomeCurto`. O aviso acima do nome sai de `disponibilidade` (vazio, some da página).
-4. Novo projeto: copie um bloco dentro de `projetos` e ajuste. Cada projeto vira uma etapa da cena de projetos, e a rede de tecnologias liga o projeto às tecnologias listadas nele. A cena comporta até 6 projetos.
+4. Projeto em destaque: o bloco com `destaque: true` (Vitrine OS) abre a seção em tamanho grande, com `passos` e `feito`. Para mostrar o vídeo, salve o arquivo em `assets/` e preencha `video`; vazio, nada aparece.
+   Novo projeto comum: copie um dos outros blocos dentro de `projetos` e ajuste. Cada projeto vira uma etapa da cena de projetos, e a rede de tecnologias liga o projeto às tecnologias listadas nele. A cena comporta até 6 projetos.
 5. Imagens em `assets/` (captura de tela do projeto, qualquer proporção). Sem o arquivo, o card mostra as iniciais. `imagemCelular` é opcional: uma versão leve (WebP, cerca de 1000px de largura) usada só no celular. Ao trocar a imagem, troque as duas.
 6. Link vazio (`""`) some da página. Para o botão de currículo, coloque o PDF em `assets/` e preencha `links.curriculo`.
 7. Mantenha em “Atualmente estudando” e em “Jornada” só o que for verdade. Quando dominar algo, mova para uma categoria de `tecnologias.categorias`.
@@ -84,7 +85,7 @@ O site usa e-mail e links diretos, sem formulário que pareça enviar e não env
 
 - [ ] Nome, e-mail, GitHub e LinkedIn reais; nenhum `seu-usuario` ou `[colchete]` sobrando
 - [ ] SmartStock com descrição, problema, tecnologias, captura de tela e repositório
-- [ ] Nenhum card placeholder: os 3 projetos têm imagem, descrição, tecnologias e botão de código
+- [ ] Nenhum card placeholder: os projetos têm imagem, descrição e tecnologias
 - [ ] Só tecnologias que você realmente já usou em “Tecnologias”
 - [ ] Instituição, previsão de conclusão e localização preenchidas
 - [ ] Todos os links abrem o destino certo (clique em cada um)

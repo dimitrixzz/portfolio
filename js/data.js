@@ -49,6 +49,27 @@ const PORTFOLIO = {
 
   projetos: [
     {
+      // destaque: true abre a seção de projetos em tamanho grande (use em um projeto só)
+      destaque: true,
+      titulo: "Vitrine OS",
+      frase: "Ferramenta que criei para montar e publicar sites para pequenos negócios.",
+      imagem: "assets/vitrine-capa.webp",
+      imagemCelular: "assets/vitrine-capa-cel.webp",
+      alt: "Site de uma barbearia fictícia aberto no computador e no celular",
+      video: "", // opcional: "assets/vitrine-os.mp4" (vazio não mostra nada)
+      passos: [
+        { titulo: "Encontrar", texto: "Busca negócios sem site cadastrado.", imagem: "assets/vitrine-encontrar.webp", alt: "Tela de busca de negócios por tipo e bairro" },
+        { titulo: "Personalizar", texto: "Preencho um formulário e o modelo se ajusta.", imagem: "assets/vitrine-personalizar.webp", alt: "Formulário com o nome e o slogan de uma barbearia fictícia" },
+        { titulo: "Publicar", texto: "O site vai para o ar pela própria ferramenta.", imagem: "assets/vitrine-publicar.webp", alt: "Tela com o botão Publicar e gerar link" }
+      ],
+      feito: [
+        { nome: "HTML e CSS", uso: "Dão forma e visual ao painel e aos sites." },
+        { nome: "JavaScript", uso: "Coloca os dados do formulário no modelo e atualiza a prévia." },
+        { nome: "Node.js", uso: "Roda a ferramenta no meu computador e envia o site para publicação." }
+      ],
+      tecnologias: ["HTML", "CSS", "JavaScript", "Node.js"] // usado na rede de tecnologias
+    },
+    {
       titulo: "SmartStock",
       subtitulo: "Sistema de gerenciamento de estoque",
       status: "Projeto acadêmico",

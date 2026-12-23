@@ -68,6 +68,16 @@
     return { ligadas: techs.filter((t) => t.proj.length), soltas: techs.filter((t) => !t.proj.length) };
   }
 
+  // Destaque da rede, usado no computador e no celular: com o item "a" escolhido, "x" faz parte das ligações dele?
+  // Item: { proj } projeto, { tech } tecnologia, { solta } sem projeto, { ramo, proj, tech } linha entre os dois.
+  function ligado(a, x) {
+    const projs = a.proj !== undefined ? [a.proj] : a.tech ? a.tech.proj : [];
+    return x.solta ? a.solta === x.solta
+      : x.ramo ? projs.includes(x.proj) && (!a.tech || a.tech === x.tech)
+      : x.tech ? (a.tech ? a.tech === x.tech : projs.some((i) => x.tech.proj.includes(i)))
+      : projs.includes(x.proj);
+  }
+
   /* ---------- Cena 1: abertura ---------- */
   function inicio() {
     const L = D.links;
@@ -91,7 +101,7 @@
     const { ligadas, soltas } = modelo();
     const P = D.projetos, n = P.length, C = 300, RP = 108, RT = 218;
     const rad = (g) => (g * Math.PI) / 180;
-    const pAng = P.map((_, i) => -90 + (i * 360) / n);
+    const pAng = P.map((_, i) => -90 - (n % 2 ? 0 : 180 / n) + (i * 360) / n); // com número par, ficam nas diagonais: os nomes não batem nas tecnologias
     const pos = (g, r) => [C + r * Math.cos(rad(g)), C + r * Math.sin(rad(g))];
     const chave = (t) => {
       const sx = t.proj.reduce((a, i) => a + Math.cos(rad(pAng[i])), 0);
@@ -163,13 +173,45 @@
     new IntersectionObserver((it) => it.forEach((e) => svg.classList.toggle("pausa", !e.isIntersecting))).observe($("hero-rede"));
   }
 
-  /* ---------- Cena 2: projetos (o pico) ---------- */
+  /* ---------- Cena 2: projeto em destaque ---------- */
+  const principal = D.projetos.find((p) => p.destaque);
+  const outros = D.projetos.filter((p) => p !== principal);
+
+  function destaque() {
+    const p = principal, sec = $("projetos");
+    if (!p) { sec.remove(); $("outros").id = "projetos"; $("outros-t").textContent = "Projetos"; return; }
+    const foto = (e, cls, w, a) => {
+      const img = h("img", { src: e.imagem, alt: e.alt, loading: "lazy", decoding: "async", width: w, height: a });
+      const fig = h("figure", { class: cls, "data-fx": "subir" }, h("picture", {}, e.imagemCelular && h("source", { media: "(max-width: 860px)", srcset: e.imagemCelular, width: "1120", height: "752" }), img));
+      img.onerror = () => fig.remove();
+      return fig;
+    };
+    let filme = null;
+    if (p.video) { // sem vídeo, ou se o arquivo não abrir, nada aparece
+      const v = h("video", { src: p.video, poster: p.imagem, controls: "", playsinline: "", preload: "metadata", "aria-label": "Vídeo do " + p.titulo });
+      filme = h("figure", { class: "janela vit-video" }, v);
+      v.onerror = () => filme.remove();
+    }
+    $("destaque").append(h("article", { "aria-labelledby": "vit-t" },
+      h("h3", { class: "vit-t", id: "vit-t", text: p.titulo }),
+      h("p", { class: "vit-frase", text: p.frase }),
+      foto(p, "vit-capa", "2168", "1120"),
+      filme,
+      h("h4", { class: "vit-sec", text: "Como funciona" }),
+      h("ol", { class: "vit-passos" }, p.passos.map((e, i) => h("li", {},
+        foto(e, "vit-img", "1056", "941"),
+        h("div", {}, h("h5", {}, h("span", { class: "vit-n", "aria-hidden": "true", text: String(i + 1) }), e.titulo), h("p", { text: e.texto }))))),
+      h("h4", { class: "vit-sec", text: "Como foi feito" }),
+      h("dl", { class: "vit-feito" }, p.feito.map((f) => h("div", {}, h("dt", { text: f.nome }), h("dd", { text: f.uso }))))));
+  }
+
+  /* ---------- Cena 2b: outros projetos (cena fixa) ---------- */
   function projetos() {
-    const sec = $("projetos");
-    const n = D.projetos.length;
+    const sec = document.querySelector(".pico");
+    const n = outros.length;
     sec.setAttribute("data-fx-etapas", String(n));
     sec.setAttribute("data-fx-altura", String(n + 2));
-    D.projetos.forEach((p, i) => {
+    outros.forEach((p, i) => {
       $("ticks").append(h("li", { class: "tick", text: p.titulo }));
 
       const moldura = h("figure", { class: "janela" });
@@ -253,25 +295,60 @@
     const g = s("g");
     let k = 0;
     const d = () => ((k++ * 0.06) % 1.4).toFixed(2) + "s";
-    const caminho = (dstr, cls) => g.append(s("path", { class: "rt-ln " + (cls || ""), d: dstr, pathLength: "1", style: "--d:" + d() }));
-    const noCirc = (x, y, r, cls) => g.append(s("circle", { class: "rt-no " + (cls || ""), cx: x, cy: y, r, style: "--d:" + d() }));
-    const texto = (x, y, t, cls, anchor) => g.append(s("text", { class: "rt-txt " + (cls || ""), x, y, "text-anchor": anchor || "start", style: "--d:" + d(), text: t }));
+    const pecas = []; // linhas e nomes que acendem ou apagam
+    const caminho = (dstr, cls, dados) => { const el = s("path", { class: "rt-ln " + cls, d: dstr, pathLength: "1", style: "--d:" + d() }); g.append(el); pecas.push(Object.assign({ el }, dados)); };
+    const texto = (x, y, t, cls, anchor, pai) => (pai || g).append(s("text", { class: "rt-txt " + (cls || ""), x, y, "text-anchor": anchor || "start", style: "--d:" + d(), text: t }));
 
-    P.forEach((_, i) => caminho("M" + eu[0] + " " + eu[1] + "C" + (eu[0] + 120) + " " + eu[1] + " " + (XP - 120) + " " + py[i] + " " + XP + " " + py[i], "eu"));
-    ligadas.forEach((t) => t.proj.forEach((i) => caminho("M" + XP + " " + py[i] + "C" + (XP + 150) + " " + py[i] + " " + (XT - 150) + " " + ty.get(t) + " " + XT + " " + ty.get(t))));
-    soltas.forEach((t, i) => caminho("M" + eu[0] + " " + eu[1] + "C" + eu[0] + " " + SY + " " + (sx(i) - 160) + " " + SY + " " + sx(i) + " " + SY, "solta"));
+    P.forEach((_, i) => caminho("M" + eu[0] + " " + eu[1] + "C" + (eu[0] + 120) + " " + eu[1] + " " + (XP - 120) + " " + py[i] + " " + XP + " " + py[i], "eu", { proj: i }));
+    ligadas.forEach((t) => t.proj.forEach((i) => caminho("M" + XP + " " + py[i] + "C" + (XP + 150) + " " + py[i] + " " + (XT - 150) + " " + ty.get(t) + " " + XT + " " + ty.get(t), "", { ramo: true, proj: i, tech: t })));
+    soltas.forEach((t, i) => caminho("M" + eu[0] + " " + eu[1] + "C" + eu[0] + " " + SY + " " + (sx(i) - 160) + " " + SY + " " + sx(i) + " " + SY, "solta", { solta: t }));
 
-    P.forEach((p, i) => { noCirc(XP, py[i], 7, "proj"); texto(XP - 18, py[i] + 6, p.titulo, "proj", "end"); });
-    lig.forEach((t) => { noCirc(XT, ty.get(t), 5); texto(XT + 18, ty.get(t) + 6, t.rotulo); });
-    soltas.forEach((t, i) => { noCirc(sx(i), SY, 5); texto(sx(i), SY + 34, t.rotulo, "", "middle"); });
+    // cada nome é um botão: área de toque (x, y, largura, altura), ponto e texto
+    const item = (x, y, r, cls, rotulo, area, dados, escrever) => {
+      const el = s("g", { class: "rt-g", role: "button", tabindex: "0", "aria-pressed": "false", "aria-label": rotulo },
+        s("rect", { class: "rt-area", x: area[0], y: area[1], width: area[2], height: area[3], rx: 6 }),
+        s("circle", { class: "rt-marca", cx: x, cy: y, r: r + 6 }),
+        s("circle", { class: "rt-no " + cls, cx: x, cy: y, r, style: "--d:" + d() }));
+      escrever(el);
+      g.append(el); pecas.push(Object.assign({ el, botao: true }, dados));
+    };
+    P.forEach((p, i) => { const l = p.titulo.length * 12.8 + 30; item(XP, py[i], 7, "proj", p.titulo + ": " + p.tecnologias.join(", "), [XP - l, py[i] - 24, l + 18, 48], { proj: i }, (el) => texto(XP - 18, py[i] + 6, p.titulo, "proj", "end", el)); });
+    const passo = lig.length > 1 ? 350 / (lig.length - 1) : 40;
+    lig.forEach((t) => { const y = ty.get(t), a = Math.min(passo, 44); item(XT, y, 5, "", t.rotulo + ": " + t.proj.map((i) => P[i].titulo).join(", "), [XT - 18, y - a / 2, t.rotulo.length * 10 + 48, a], { tech: t }, (el) => texto(XT + 18, y + 6, t.rotulo, "", "start", el)); });
+    soltas.forEach((t, i) => item(sx(i), SY, 5, "", t.rotulo + ": ainda sem projeto no portfólio", [sx(i) - 80, SY - 20, 160, 66], { solta: t }, (el) => texto(sx(i), SY + 34, t.rotulo, "", "middle", el)));
     if (soltas.length) texto(320, SY - 34, "Ainda sem projeto no portfólio", "leg");
     g.append(s("circle", { class: "rt-eu", cx: eu[0], cy: eu[1], r: 11 }));
     texto(eu[0], eu[1] - 28, D.nomeCurto.split(" ")[0], "eu", "middle");
 
     const resumo = "Rede de tecnologias. " + D.nomeCurto + " liga-se a " + P.map((p) => p.titulo + " (" + p.tecnologias.join(", ") + ")").join("; ") +
       (soltas.length ? ". Sem projeto no portfólio ainda: " + soltas.map((t) => t.rotulo).join(", ") : "") + ".";
-    const svg = s("svg", { class: "rede-tec", viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": resumo }, g);
-    $("rede-tec").append(svg);
+    const svg = s("svg", { class: "rede-tec", viewBox: "0 0 " + W + " " + H, role: "group", "aria-label": resumo, focusable: "false" }, g);
+    $("rede-tec").append(h("p", { class: "rt-dica", text: "Passe o mouse para ver as ligações. Clique para fixar." }), svg);
+
+    // mouse ou Tab mostram as ligações; clique ou Enter fixam; o mesmo item, fora ou Esc soltam
+    let fixo = null, sob = null;
+    const pintar = () => {
+      const a = fixo || sob;
+      pecas.forEach((x) => {
+        const v = !!a && ligado(a, x);
+        x.el.classList.toggle("acende", v);
+        x.el.classList.toggle("apaga", !!a && !v);
+        if (x.botao) x.el.setAttribute("aria-pressed", String(x === fixo));
+      });
+    };
+    const soltar = () => { if (fixo || sob) { fixo = sob = null; pintar(); } };
+    pecas.filter((x) => x.botao).forEach((x) => {
+      const fixar = () => { fixo = fixo === x ? null : x; pintar(); };
+      const sai = () => { if (sob === x) { sob = null; pintar(); } };
+      x.el.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { sob = x; pintar(); } });
+      x.el.addEventListener("pointerleave", sai);
+      x.el.addEventListener("focus", () => { if (x.el.matches(":focus-visible")) { sob = x; pintar(); } });
+      x.el.addEventListener("blur", sai);
+      x.el.addEventListener("click", fixar);
+      x.el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (!e.repeat) fixar(); } });
+    });
+    document.addEventListener("click", (e) => { if (fixo && !e.target.closest(".rt-g")) soltar(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") soltar(); });
     new IntersectionObserver((it, ob) => it.forEach((e) => { if (e.isIntersecting) { svg.classList.add("in"); ob.disconnect(); } }), { threshold: 0.25 }).observe(svg);
   }
 
@@ -400,6 +477,6 @@
     [...alvo.keys(), "inicio", "contato"].forEach((id) => $(id) && ativo.observe($(id)));
   }
 
-  inicio(); projetos(); tecnologias(); sobre(); jornada(); contato(); interacoes();
-  window.REDE = { h, s, modelo, svgIcone, externo }; // usado por js/celular.js
+  inicio(); destaque(); projetos(); tecnologias(); sobre(); jornada(); contato(); interacoes();
+  window.REDE = { h, s, modelo, ligado, svgIcone, externo, outros }; // usado por js/celular.js
 })();

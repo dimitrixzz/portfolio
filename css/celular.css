@@ -20,7 +20,7 @@ h2 { font-size: min(2.25rem, calc((100vw - 2 * var(--gut)) / 9.6)); }
 
 /* ---------- projetos: cartões que passam com o dedo ---------- */
 .linear .pico-topo { align-items: center; gap: 0; margin-bottom: var(--s3); }
-.pico-topo h2 { font-size: min(2.125rem, calc((100vw - 2 * var(--gut) - 122px) / 5.8)); }
+.pico-topo h2 { font-size: min(2.125rem, calc((100vw - 2 * var(--gut) - 122px) / 5.8)); } /* quebra em duas linhas ao lado dos botões */
 .passador { display: flex; margin-right: -14px; }
 .passador button { position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
 .passador button::before { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 11px; margin: -5.5px; border-radius: 50%; border: 1.5px solid var(--soft); transition: background .3s, border-color .3s, box-shadow .3s; }
