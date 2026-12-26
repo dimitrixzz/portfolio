@@ -14,7 +14,8 @@
 
   /* ---------- projetos ---------- */
   function cartoes() {
-    const trilho = $("etapas"), cards = [...trilho.children];
+    const trilho = $("etapas"); if (!trilho) return; // os projetos agora abrem por botões
+    const cards = [...trilho.children];
     const ir = (i) => trilho.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: reduzido ? "auto" : "smooth" });
     const pontos = cards.map((c, i) => {
       const b = h("button", { type: "button", "aria-label": outros[i].titulo });

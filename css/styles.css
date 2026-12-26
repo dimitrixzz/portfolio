@@ -460,3 +460,4 @@ picture { display: contents; }
   .ramos li::before { transform: scaleX(1) !important; transition: none !important; }
   * { scroll-behavior: auto !important; }
 }
+.vit-dif { margin-top: 12px; max-width: 40em; color: var(--soft); }

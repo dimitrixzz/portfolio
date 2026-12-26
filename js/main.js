@@ -193,8 +193,10 @@
       v.onerror = () => filme.remove();
     }
     $("destaque").append(h("article", { "aria-labelledby": "vit-t" },
+      p.tipo && h("p", { class: "rot", text: p.tipo }),
       h("h3", { class: "vit-t", id: "vit-t", text: p.titulo }),
       h("p", { class: "vit-frase", text: p.frase }),
+      p.diferente && h("p", { class: "vit-dif", text: p.diferente }),
       foto(p, "vit-capa", "2168", "1120"),
       filme,
       h("h4", { class: "vit-sec", text: "Como funciona" }),
@@ -245,6 +247,7 @@
             h("h3", { id: "proj-" + i, text: p.titulo }),
             p.subtitulo && h("p", { class: "sub", text: p.subtitulo }),
             h("p", { class: "desc", text: p.descricao }),
+            p.diferente && h("p", { class: "prob" }, h("strong", { text: "O que ele tem de diferente: " }), p.diferente),
             p.problema && h("p", { class: "prob" }, h("strong", { text: "Problema: " }), p.problema),
             p.como && h("p", { class: "prob" }, h("strong", { text: "Como funciona: " }), p.como),
             p.funcionalidades.length ? h("ul", { class: "func" }, p.funcionalidades.map((f) => h("li", { text: f }))) : null,

@@ -51,31 +51,34 @@ const PORTFOLIO = {
     {
       // destaque: true abre a seção de projetos em tamanho grande (use em um projeto só)
       destaque: true,
-      titulo: "Vitrine OS",
-      frase: "Ferramenta que criei para montar e publicar sites para pequenos negócios.",
+      titulo: "Vitrine Studio",
+      tipo: "Ferramenta que faz sites",
+      diferente: "Não é um site: é o programa que monta sites. Os projetos Latemia e N1 Fitness, mais abaixo, são sites prontos, cada um de um negócio só.",
+      frase: "Um programa que criei para fazer o site de um pequeno negócio em poucos minutos, sem programar do zero para cada cliente.",
       imagem: "assets/vitrine-capa.webp",
       imagemCelular: "assets/vitrine-capa-cel.webp",
-      alt: "Site de uma barbearia fictícia aberto no computador e no celular",
+      alt: "Tela do Vitrine Studio com os modelos de site e a prévia no celular",
       video: "", // opcional: "assets/vitrine-os.mp4" (vazio não mostra nada)
       passos: [
-        { titulo: "Encontrar", texto: "Busca negócios sem site cadastrado.", imagem: "assets/vitrine-encontrar.webp", alt: "Tela de busca de negócios por tipo e bairro" },
-        { titulo: "Personalizar", texto: "Preencho um formulário e o modelo se ajusta.", imagem: "assets/vitrine-personalizar.webp", alt: "Formulário com o nome e o slogan de uma barbearia fictícia" },
-        { titulo: "Publicar", texto: "O site vai para o ar pela própria ferramenta.", imagem: "assets/vitrine-publicar.webp", alt: "Tela com o botão Publicar e gerar link" }
+        { titulo: "Encontrar", texto: "Escolho o tipo de negócio e o programa sugere nomes para eu conferir se já têm site.", imagem: "assets/vitrine-encontrar.webp", alt: "Busca de negócios por tipo e bairro" },
+        { titulo: "Personalizar", texto: "Escrevo o nome, o contato e os serviços. O site muda na hora, ao lado.", imagem: "assets/vitrine-personalizar.webp", alt: "Formulário com o nome e o slogan de uma barbearia de exemplo" },
+        { titulo: "Publicar", texto: "Um botão coloca o site na internet e gera o link para mandar ao cliente.", imagem: "assets/vitrine-publicar.webp", alt: "Tela com o botão Publicar e gerar link" }
       ],
       feito: [
-        { nome: "HTML e CSS", uso: "Dão forma e visual ao painel e aos sites." },
-        { nome: "JavaScript", uso: "Coloca os dados do formulário no modelo e atualiza a prévia." },
-        { nome: "Node.js", uso: "Roda a ferramenta no meu computador e envia o site para publicação." }
+        { nome: "HTML e CSS", uso: "O visual do programa e dos sites." },
+        { nome: "JavaScript", uso: "Faz o site mudar enquanto eu preencho." },
+        { nome: "Node.js", uso: "Roda o programa no meu computador e publica o site." }
       ],
       tecnologias: ["HTML", "CSS", "JavaScript", "Node.js"] // usado na rede de tecnologias
     },
     {
       titulo: "SmartStock",
       subtitulo: "Sistema de gerenciamento de estoque",
-      status: "Projeto acadêmico",
-      descricao: "Aplicação web de gerenciamento de estoque, desenvolvida como projeto acadêmico.",
-      problema: "Em pequenos mercados, é fácil perder a organização dos produtos. O SmartStock reúne o cadastro em um só lugar e tem login de usuários.",
-      como: "Roda no próprio computador de quem usa, com o XAMPP (servidor e banco MySQL na máquina). Não fica na internet: é para uso interno e privado, como o estoque de um pequeno mercado, ao contrário dos meus outros projetos, que são sites públicos. Por isso não tem demonstração online.",
+      status: "Sistema com banco de dados · projeto acadêmico",
+      descricao: "Um sistema para controlar o estoque de um pequeno mercado, com login e cadastro de produtos.",
+      diferente: "É o único da lista com login e banco de dados. Serve para quem trabalha na loja, não para o público.",
+      problema: "Em pequenos mercados, é fácil perder a organização dos produtos.",
+      como: "Roda no próprio computador de quem usa, com o XAMPP (servidor e banco MySQL na máquina). Não fica na internet: é para uso interno e privado, como o estoque de um pequeno mercado. Por isso não tem demonstração online.",
       funcionalidades: ["Autenticação de usuários", "Cadastro de produtos", "Integração com banco de dados"],
       tecnologias: ["HTML", "CSS", "PHP", "MySQL", "XAMPP"],
       imagem: "assets/smartstock.png", // sem o arquivo, o card mostra as iniciais
@@ -87,8 +90,9 @@ const PORTFOLIO = {
     {
       titulo: "Latemia",
       subtitulo: "Site para pet shop de banho e tosa",
-      status: "Site de demonstração",
-      descricao: "Site de uma página para o pet shop Late Mia, em Belém, com animações ligadas à rolagem da página e botões de agendamento pelo WhatsApp.",
+      status: "Site de demonstração · foco em animação",
+      descricao: "Site de uma página para o pet shop Late Mia, em Belém.",
+      diferente: "Conta a história do banho enquanto a pessoa rola a página. O destaque é o movimento, feito com JavaScript.",
       problema: "Quem chega pelo Instagram ou pelo WhatsApp quer confiar o pet a alguém e agendar rápido. O site apresenta o pet shop, os serviços e o horário, e leva o visitante ao agendamento pelo WhatsApp.",
       funcionalidades: [
         "Animação do banho que acompanha a rolagem da página",
@@ -105,8 +109,9 @@ const PORTFOLIO = {
     {
       titulo: "Academia N1 Fitness",
       subtitulo: "Site da academia no Jurunas, Belém",
-      status: "Site de demonstração",
-      descricao: "Site de uma página para a Academia N1 Fitness, no Jurunas, em Belém, com modalidades, endereço, horários e contato pelo WhatsApp.",
+      status: "Site de demonstração · foco em informação",
+      descricao: "Site de uma página para a Academia N1 Fitness, no Jurunas, em Belém.",
+      diferente: "É o mais direto: modalidades, horários, mapa e WhatsApp, só com HTML e CSS.",
       problema: "",
       funcionalidades: [
         "Apresentação das modalidades: musculação, running e fitdance",

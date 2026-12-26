@@ -1,0 +1,123 @@
+/* Enfeites discretos: brilho dos botões e detalhes recolhidos. */
+:root { --ouro: #E8B44A; }
+
+
+.btn { position: relative; overflow: hidden; }
+.btn::after { content: ""; position: absolute; inset: 0; translate: -120% 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / .28) 50%, transparent 65%); }
+.btn:hover::after, .btn:focus-visible::after { translate: 120% 0; transition: translate .7s var(--ease); }
+
+/* Abertura da seção de projetos */
+#projetos-t.meus-t { display: flex; align-items: center; gap: .35em; margin-bottom: 24px; font-size: 1.5rem; letter-spacing: .22em; color: var(--ouro); }
+.meus-t::after { content: ""; flex: 1; height: 1px; margin-left: 24px; background: var(--ln2); }
+
+/* Detalhes recolhidos */
+.mais { margin-top: 24px; }
+.mais > summary { width: fit-content; cursor: pointer; list-style: none; font: 600 .9rem/1 var(--f-txt); color: var(--soft); border: 1px solid var(--ln2); border-radius: 999px; padding: 10px 16px; }
+.mais > summary::-webkit-details-marker { display: none; }
+.mais > summary::after { content: " +"; }
+.mais[open] > summary::after { content: " −"; }
+.mais > summary:hover { color: var(--ink); }
+.mais[open] > summary { margin-bottom: 20px; }
+
+@media (prefers-reduced-motion: reduce) { .btn::after { display: none; } }
+
+
+
+/* Botões de projeto: um por vez, sem rolagem presa */
+.vit { overflow: visible; }
+.abas { position: sticky; top: var(--topo); z-index: 5; display: flex; gap: 32px; overflow-x: auto; scrollbar-width: none; margin-bottom: 40px; background: var(--bg); border-bottom: 1px solid var(--ln); }
+.abas button { flex: none; padding: 16px 0 14px; font: 600 1rem/1 var(--f-txt); color: var(--soft); background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; transition: color .2s, border-color .2s; }
+.abas button:hover { color: var(--ink); }
+.abas button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ouro); }
+#destaque > article[hidden] { display: none; }
+#destaque > article:not([hidden]) { animation: entra .45s var(--ease) both; }
+@keyframes entra { from { opacity: 0; translate: 0 12px; } }
+.painel-proj { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: var(--s4); align-items: start; }
+.painel-proj .trilho-loc { display: none; }
+.painel-proj .proj-txt { padding-top: 0; }
+.painel-proj .proj-txt h3 { margin-top: 0; }
+.painel-proj .janela img { max-height: none; }
+.painel-proj .ramos li::before { transform: scaleX(1); }
+@media (max-width: 860px) { .painel-proj { grid-template-columns: minmax(0, 1fr); gap: var(--s3); } .painel-proj > * { min-width: 0; } .abas { gap: 24px; } }
+@media (prefers-reduced-motion: reduce) { #destaque > article:not([hidden]) { animation: none; } }
+.painel-proj .proj-txt { transform: none; opacity: 1; }
+.painel-proj .janela img { object-position: 50% 50%; }
+
+/* Celular */
+@media (max-width: 860px) {
+  .so-pc { display: none; }
+  .abas { gap: 0; justify-content: space-between; }
+  .abas button { font-size: .875rem; min-height: 48px; }
+  .sec { padding-top: 56px; padding-bottom: 56px; }
+  .jor-esq .estudo { display: none; } /* repetia a lista logo abaixo */
+  .mais > summary { min-height: 44px; display: flex; align-items: center; gap: 6px; }
+  .botoes .btn { flex: 1; justify-content: center; }
+}
+
+/* "Meus projetos": ouro polido, parado */
+.meus-t .vulto {
+  white-space: nowrap; padding: 6px 12px; margin-left: -12px; border-radius: 4px;
+  background: linear-gradient(180deg, #fff0c4 8%, #f2c45a 48%, #b9802a 96%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Dourado no resto do site: títulos e detalhes. O vermelho fica só nos botões de ação e no "disponível". */
+#tec-t, #sobre-t, #jor-t, #ct-t {
+  background: linear-gradient(180deg, #fff0c4 8%, #f2c45a 48%, #b9802a 96%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.prog { background: linear-gradient(90deg, #b9802a, #f2c45a); }
+.logo::before { background: var(--ouro); }
+.papel, .estudo h3, .vit-n { color: var(--ouro); }
+.func li::before, .ramos li::before { background: var(--ouro); }
+.passo.fx-em-cena::before, .fx-reduzido .passo::before { background: var(--ouro); border-color: var(--ouro); box-shadow: 0 0 0 5px rgb(232 180 74 / .16); }
+.tm-ln.eu, .tm-ln.acende { stroke: var(--ouro); }
+.tm-ponta { fill: var(--ouro); }
+.links-sec a:hover, .ico:hover { border-color: var(--ouro); }
+.menu a[aria-current="true"]::after { background: var(--ouro); }
+#tec-t, #sobre-t, #jor-t, #ct-t { min-width: min-content; } /* palavra maior que a coluna não perde a última letra */
+
+/* sem a barra de carregamento no topo ao rolar */
+.prog { display: none; }
+
+
+/* contato: sem o ponto com anel, que lembrava o reator */
+.fl-halo { display: none; }
+.fl-eu { fill: var(--ouro); r: 5px; }
+
+
+
+
+/* celular: o desenho original, com os nomes dos projetos legíveis */
+@media (max-width: 860px) {
+  html .hero-rede { max-width: 420px; }
+  html .hr-svg .hr-txt.proj { display: block; font-size: 25px; opacity: 1; }
+}
+
+/* O ponto sou eu: o mesmo ponto dourado com anel no gráfico, ao lado do nome e no "disponível" */
+.hr-eu { fill: var(--ouro); }
+.hr-halo { stroke: rgb(232 180 74 / .65); }
+.hr-ln.eu { stroke: rgb(232 180 74 / .75); }
+.hr-ln.acende { stroke: var(--ouro); }
+.hr-pulso { stroke: var(--ouro); }
+.hr-g.acende .hr-no { stroke: var(--ouro); }
+.logo::before, .disp-ponto { background: var(--ouro); box-shadow: 0 0 0 4px var(--bg), 0 0 0 5.2px rgb(232 180 74 / .65); }
+.logo::before { margin: 0 5px; }
+.disp-ponto::after { border-color: var(--ouro); }
+
+/* Pontinhos: só atrás do gráfico, como o campo por onde o sinal do meu ponto se espalha */
+.hero::before { display: none; }
+.hero-rede { position: relative; isolation: isolate; }
+.hero-rede::before { content: ""; position: absolute; inset: -6% -4%; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle, rgb(236 233 226 / .16) 1px, transparent 1.6px) 50% 50% / 18px 18px;
+  -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent); mask-image: radial-gradient(closest-side, #000 45%, transparent); }
+@property --onda { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@media (min-width: 861px) {
+  .hero-rede::after { content: ""; position: absolute; inset: -6% -4%; z-index: -1; pointer-events: none;
+    background: radial-gradient(circle, #f2c45a 1.8px, transparent 2.6px) 50% 50% / 18px 18px;
+    -webkit-mask-image: radial-gradient(circle closest-side, transparent calc(var(--onda) - 18%), #000 var(--onda), transparent calc(var(--onda) + 6%));
+    mask-image: radial-gradient(circle closest-side, transparent calc(var(--onda) - 18%), #000 var(--onda), transparent calc(var(--onda) + 6%));
+    animation: onda 3s ease-out .8s 1 both; } /* só na abertura */
+}
+@keyframes onda { from { --onda: 0%; opacity: 1; } 70% { opacity: .9; } to { --onda: 100%; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hero-rede::after { display: none; } }

@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><title>DM</title><rect width="32" height="32" rx="7" fill="#0A0C10"/><path d="M15 25V7L21.5 16L28 7V25M15 12L10 7H4V25H10L15 20" fill="none" stroke="#ECE9E2" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21.5" cy="17" r="3.6" fill="#E04B3F"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="o" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse"><stop offset=".1" stop-color="#fff0c4"/><stop offset=".5" stop-color="#f2c45a"/><stop offset=".95" stop-color="#b9802a"/></linearGradient></defs>
+<rect width="64" height="64" rx="14" fill="#0b0c10"/>
+<g transform="translate(32 32) scale(1.04) translate(-32 -32)" fill="none" stroke="url(#o)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M13 18L29 32L13 46"/>
+<path d="M36 46H52" stroke="#E04B3F"/>
+</g></svg>

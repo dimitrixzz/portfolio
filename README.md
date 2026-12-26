@@ -25,7 +25,7 @@ portfolio/
 1. Abra `js/data.js`.
 2. Troque tudo que está entre `[colchetes]` e os links `seu-usuario`.
 3. Confira o nome em `nome` e `nomeCurto`. O aviso acima do nome sai de `disponibilidade` (vazio, some da página).
-4. Projeto em destaque: o bloco com `destaque: true` (Vitrine OS) abre a seção em tamanho grande, com `passos` e `feito`. Para mostrar o vídeo, salve o arquivo em `assets/` e preencha `video`; vazio, nada aparece.
+4. Projeto em destaque: o bloco com `destaque: true` (Vitrine Studio) abre a seção em tamanho grande, com `passos` e `feito`. Para mostrar o vídeo, salve o arquivo em `assets/` e preencha `video`; vazio, nada aparece.
    Novo projeto comum: copie um dos outros blocos dentro de `projetos` e ajuste. Cada projeto vira uma etapa da cena de projetos, e a rede de tecnologias liga o projeto às tecnologias listadas nele. A cena comporta até 6 projetos.
 5. Imagens em `assets/` (captura de tela do projeto, qualquer proporção). Sem o arquivo, o card mostra as iniciais. `imagemCelular` é opcional: uma versão leve (WebP, cerca de 1000px de largura) usada só no celular. Ao trocar a imagem, troque as duas.
 6. Link vazio (`""`) some da página. Para o botão de currículo, coloque o PDF em `assets/` e preencha `links.curriculo`.
