@@ -69,7 +69,7 @@
     um("#outros").remove();
     const botoes = P.map((p, i) => {
       const bt = el("button", { type: "button" }, p.titulo.startsWith("Academia ")
-        ? [el("span", { className: "so-pc", textContent: "Academia " }), p.titulo.slice(9)] : [p.titulo]);
+        ? [el("span", { className: "so-pc", textContent: "Academia " }), p.titulo.slice(9)] : i === 0 ? ["Vitrine", el("span", { className: "so-pc", textContent: " Studio" })] : [p.titulo]);
       bt.addEventListener("click", () => {
         mostrar(i);
         const topo = um("#destaque .abas").nextElementSibling.getBoundingClientRect().top;

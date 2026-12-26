@@ -46,8 +46,8 @@
 /* Celular */
 @media (max-width: 860px) {
   .so-pc { display: none; }
-  .abas { gap: 0; justify-content: space-between; }
-  .abas button { font-size: .875rem; min-height: 48px; }
+  .abas { gap: 10px; justify-content: space-between; }
+  .abas button { font-size: .8125rem; min-height: 48px; }
   .sec { padding-top: 56px; padding-bottom: 56px; }
   .jor-esq .estudo { display: none; } /* repetia a lista logo abaixo */
   .mais > summary { min-height: 44px; display: flex; align-items: center; gap: 6px; }

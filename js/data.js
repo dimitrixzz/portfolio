@@ -36,8 +36,8 @@ const PORTFOLIO = {
   tecnologias: {
     categorias: [
       { nome: "Front-end", itens: ["HTML5", "CSS3", "JavaScript"] },
-      { nome: "Back-end", itens: ["Node.js", "PHP"] },
-      { nome: "Bancos de dados", itens: ["MySQL", "Bancos relacionais"] },
+      { nome: "Back-end", itens: ["Node.js", "TypeScript", "PHP"] },
+      { nome: "Bancos de dados", itens: ["MySQL", "MariaDB", "Bancos relacionais"] },
       { nome: "APIs e integração", itens: ["APIs REST", "Operações CRUD"] }
     ],
     estudando: {
@@ -72,11 +72,32 @@ const PORTFOLIO = {
       tecnologias: ["HTML", "CSS", "JavaScript", "Node.js"] // usado na rede de tecnologias
     },
     {
+      titulo: "Barbearia",
+      subtitulo: "Sistema de agendamento online",
+      status: "Sistema de demonstração · no ar, com banco de dados",
+      descricao: "O cliente escolhe o serviço, o dia e um horário livre. O barbeiro acompanha a agenda, os ganhos e os clientes que já estão na hora de voltar.",
+      diferente: "Dá para testar os dois lados: marque um horário como cliente e depois toque em “Ver como barbeiro”, que abre a área dele só para olhar.",
+      problema: "Marcar horário por mensagem toma tempo e pode colocar dois clientes na mesma hora.",
+      como: "O site fica na Vercel e o banco MariaDB, na nuvem. A barbearia e os clientes são inventados: use nome e número fictícios no teste.",
+      funcionalidades: [
+        "Não deixa duas pessoas marcarem o mesmo horário, mesmo ao mesmo tempo",
+        "Fila de espera quando o dia está cheio",
+        "Link para o próprio cliente cancelar",
+        "Área do barbeiro com login, agenda, serviços, horários e ganhos do mês"
+      ],
+      tecnologias: ["TypeScript", "Node.js", "MariaDB", "HTML", "CSS"],
+      imagem: "assets/barbearia.webp",
+      imagemCelular: "assets/barbearia-cel.webp",
+      legenda: "Telas do sistema, com dados inventados",
+      repositorio: "https://github.com/dimitrixzz/agendamento-barbearia",
+      demo: "https://agendamento-barbearia-theta.vercel.app"
+    },
+    {
       titulo: "SmartStock",
       subtitulo: "Sistema de gerenciamento de estoque",
       status: "Sistema com banco de dados · projeto acadêmico",
       descricao: "Um sistema para controlar o estoque de um pequeno mercado, com login e cadastro de produtos.",
-      diferente: "É o único da lista com login e banco de dados. Serve para quem trabalha na loja, não para o público.",
+      diferente: "É um sistema interno, com login e banco de dados. Serve para quem trabalha na loja, não para o público.",
       problema: "Em pequenos mercados, é fácil perder a organização dos produtos.",
       como: "Roda no próprio computador de quem usa, com o XAMPP (servidor e banco MySQL na máquina). Não fica na internet: é para uso interno e privado, como o estoque de um pequeno mercado. Por isso não tem demonstração online.",
       funcionalidades: ["Autenticação de usuários", "Cadastro de produtos", "Integração com banco de dados"],
