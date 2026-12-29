@@ -191,3 +191,6 @@
 
 /* No computador, a frase fica em cinza bem claro, para o dourado saltar */
 @media (min-width: 861px) { #frase { color: #d9d9d9; } }
+
+/* Jornada: mais espaço entre as palavras dos títulos, para o "e" não grudar */
+#jornada .passo h3 { word-spacing: .22em; }
