@@ -142,3 +142,19 @@
 .hr-svg.pronto .hr-txt:not(.proj) { opacity: 0; transition: opacity .25s; } /* no topo, as tecnologias aparecem ao passar o mouse no projeto */
 .hr-svg.pronto .hr-g.acende .hr-txt { opacity: 1; }
 .hr-txt.proj { paint-order: stroke; stroke: var(--bg); stroke-width: 7px; stroke-linejoin: round; }
+
+/* Telas largas: o site usa a largura toda, sempre alinhado ao menu */
+@media (min-width: 861px) {
+  .hero h1 { font-size: clamp(5rem, 8.4vw, 9rem); }
+  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hero-rede { width: min(100%, 680px); justify-self: end; }
+}
+@media (min-width: 1100px) {
+  /* Vitrine Studio: texto de um lado, programa do outro */
+  #destaque > article:has(.vit-t):not([hidden]) { display: grid; grid-template-columns: minmax(0, .5fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; column-gap: var(--s5); }
+  :where(#destaque > article:has(.vit-t) > *) { grid-column: 1 / -1; }
+  .vit article > .vit-t, .vit article > .vit-frase, .vit article > .autoria { grid-column: 1; align-self: start; }
+  .vit article > .vit-t { margin-top: 0; }
+  .vit article > .vit-capa.vit-capa { grid-column: 2; grid-row: 1 / 4; margin-top: 0; }
+  .vit article > .ab-outra.ab-outra { grid-column: 2; grid-row: 4; }
+}

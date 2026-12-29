@@ -28,6 +28,18 @@
 {"@context":"https://schema.org","@type":"Person","name":"Dimitri de Macedo Seifert da Silva","description":"Estudante de Ciência da Computação na Unama, em busca de estágio em desenvolvimento de software.","address":{"@type":"PostalAddress","addressLocality":"Belém","addressRegion":"PA","addressCountry":"BR"},"sameAs":["https://github.com/dimitrixzz","https://www.linkedin.com/in/dimitri-macedo-058358386/"]}
 </script>
 <script>
+/* Atualizar a página volta ao topo. Links com # e o botão voltar continuam funcionando. */
+(function () {
+  var nav = performance.getEntriesByType("navigation")[0];
+  history.scrollRestoration = "manual";
+  if (nav && nav.type === "reload" && location.hash) history.replaceState(null, "", location.pathname + location.search);
+  addEventListener("popstate", function () {
+    var alvo = location.hash && document.getElementById(location.hash.slice(1));
+    if (alvo) alvo.scrollIntoView(); else scrollTo(0, 0);
+  });
+})();
+</script>
+<script>
 /* Modo linear: telas pequenas, telas baixas ou movimento reduzido.
    Nele a cena fixa vira uma lista normal e nada fica preso na tela. */
 (function () {

@@ -10,7 +10,7 @@ const PORTFOLIO = {
   papel: "Estudante de Ciência da Computação",
   disponibilidade: "Disponível para estágio", // aviso acima do nome (vazio oculta)
   frase:
-    "Crio projetos web, parte deles com ajuda de IA, e estou aprofundando Java e Spring Boot para desenvolver sistemas cada vez mais completos.",
+    "Crio projetos web, parte deles com ajuda de IA. Hoje estudo Java e Spring Boot para criar sistemas mais completos, e Linux e cibersegurança para aprender a proteger o que construo.",
 
   links: {
     github: "https://github.com/dimitrixzz",
