@@ -46,8 +46,8 @@
 /* Celular */
 @media (max-width: 860px) {
   .so-pc { display: none; }
-  .abas { gap: 10px; justify-content: space-between; }
-  .abas button { font-size: .8125rem; min-height: 48px; }
+  .abas { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0 12px; } /* 6 projetos em duas linhas: nenhum fica escondido */
+  .abas button { font-size: .875rem; min-height: 44px; text-align: left; justify-self: start; }
   .sec { padding-top: 56px; padding-bottom: 56px; }
   .jor-esq .estudo { display: none; } /* repetia a lista logo abaixo */
   .mais > summary { min-height: 44px; display: flex; align-items: center; gap: 6px; }
@@ -121,3 +121,7 @@
 }
 @keyframes onda { from { --onda: 0%; opacity: 1; } 70% { opacity: .9; } to { --onda: 100%; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .hero-rede::after { display: none; } }
+
+/* Quem fez: sempre visível, fora dos detalhes */
+.autoria { margin-top: 16px; padding-left: 14px; border-left: 2px solid var(--ouro, var(--ac)); max-width: 40em; color: var(--soft); }
+.autoria strong { color: var(--ink); font-weight: 600; }

@@ -99,7 +99,7 @@
   // Desenha-se inteira ao carregar e depois ganha vida com animações leves de CSS.
   function heroRede() {
     const { ligadas, soltas } = modelo();
-    const P = D.projetos, n = P.length, C = 300, RP = 108, RT = 218;
+    const P = D.projetos, n = P.length, C = 300, RP = n > 5 ? 85 : 108, RT = 218; // com 6 projetos, o anel de dentro encolhe para os nomes não baterem
     const rad = (g) => (g * Math.PI) / 180;
     const pAng = P.map((_, i) => -90 - (n % 2 ? 0 : 180 / n) + (i * 360) / n); // com número par, ficam nas diagonais: os nomes não batem nas tecnologias
     const pos = (g, r) => [C + r * Math.cos(rad(g)), C + r * Math.sin(rad(g))];
@@ -137,9 +137,9 @@
 
     const no = (xy, ang, r, texto, cls, ps) => {
       const c = Math.cos(rad(ang));
-      const anchor = Math.abs(c) < 0.25 ? "middle" : c > 0 ? "start" : "end";
-      const dx = Math.abs(c) < 0.25 ? 0 : c > 0 ? 13 : -13;
-      const dy = Math.abs(c) < 0.25 ? (Math.sin(rad(ang)) > 0 ? 26 : -15) : 6;
+      const anchor = Math.abs(c) < 0.15 ? "middle" : c > 0 ? "start" : "end";
+      const dx = Math.abs(c) < 0.15 ? 0 : c > 0 ? 13 : -13;
+      const dy = Math.abs(c) < 0.15 ? (Math.sin(rad(ang)) > 0 ? 26 : -15) : 6;
       const grupo = s("g", { class: "hr-g" },
         s("circle", { class: "hr-no " + cls, cx: xy[0].toFixed(1), cy: xy[1].toFixed(1), r, style: "--d:" + atraso() }),
         s("text", { class: "hr-txt " + cls, x: (xy[0] + dx).toFixed(1), y: (xy[1] + dy).toFixed(1), "text-anchor": anchor, style: "--d:" + atraso(), text: texto })
@@ -197,6 +197,7 @@
       h("h3", { class: "vit-t", id: "vit-t", text: p.titulo }),
       h("p", { class: "vit-frase", text: p.frase }),
       p.diferente && h("p", { class: "vit-dif", text: p.diferente }),
+      p.autoria && h("p", { class: "autoria" }, h("strong", { text: "Quem fez: " }), p.autoria),
       foto(p, "vit-capa", "2168", "1120"),
       filme,
       h("h4", { class: "vit-sec", text: "Como funciona" }),
@@ -247,6 +248,7 @@
             h("h3", { id: "proj-" + i, text: p.titulo }),
             p.subtitulo && h("p", { class: "sub", text: p.subtitulo }),
             h("p", { class: "desc", text: p.descricao }),
+            p.autoria && h("p", { class: "autoria" }, h("strong", { text: "Quem fez: " }), p.autoria),
             p.diferente && h("p", { class: "prob" }, h("strong", { text: "O que ele tem de diferente: " }), p.diferente),
             p.problema && h("p", { class: "prob" }, h("strong", { text: "Problema: " }), p.problema),
             p.como && h("p", { class: "prob" }, h("strong", { text: "Como funciona: " }), p.como),
@@ -287,7 +289,7 @@
   function redeTec() {
     const { ligadas, soltas } = modelo();
     const P = D.projetos, n = P.length;
-    const W = 900, H = 560, eu = [90, 215], XP = 340, XT = 700;
+    const W = 900, H = 560, eu = [56, 215], XP = 340, XT = 700;
     const py = P.map((_, i) => (n === 1 ? 215 : 80 + (i * 270) / (n - 1)));
     const media = (t) => t.proj.reduce((a, i) => a + py[i], 0) / t.proj.length;
     const lig = [...ligadas].sort((a, b) => media(a) - media(b));

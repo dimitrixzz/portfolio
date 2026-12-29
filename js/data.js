@@ -10,7 +10,7 @@ const PORTFOLIO = {
   papel: "Estudante de Ciência da Computação",
   disponibilidade: "Disponível para estágio", // aviso acima do nome (vazio oculta)
   frase:
-    "Construo aplicações web e APIs, e estou aprofundando Java, Spring Boot e Docker para desenvolver sistemas cada vez mais completos.",
+    "Crio projetos web, parte deles com ajuda de IA, e estou aprofundando Java, Spring Boot e Docker para desenvolver sistemas cada vez mais completos.",
 
   links: {
     github: "https://github.com/dimitrixzz",
@@ -23,6 +23,7 @@ const PORTFOLIO = {
   sobre: [
     "Sou estudante de Ciência da Computação e estou construindo minha trajetória como desenvolvedor. Aprendo fazendo: escolho um problema, construo uma solução e depois volto para melhorar o que ficou confuso.",
     "Já tive contato com HTML5, CSS3, JavaScript, Node.js, PHP e MySQL, e já trabalhei com APIs REST e operações CRUD. Agora estou aprofundando Java, Spring Boot e Docker para entender melhor como aplicações completas são organizadas.",
+    "Uso IA, principalmente o Claude, para programar, e prefiro deixar isso claro. O SmartStock foi feito por mim e pelo meu grupo da faculdade. Nos outros projetos, e neste portfólio, eu trouxe a ideia, pedi cada parte, testei e decidi o que ficava. O código foi escrito com ajuda de IA.",
     "Este portfólio mostra onde estou hoje e vai crescer junto comigo."
   ],
   fatos: [
@@ -38,7 +39,8 @@ const PORTFOLIO = {
       { nome: "Front-end", itens: ["HTML5", "CSS3", "JavaScript"] },
       { nome: "Back-end", itens: ["Node.js", "TypeScript", "PHP"] },
       { nome: "Bancos de dados", itens: ["MySQL", "MariaDB", "Bancos relacionais"] },
-      { nome: "APIs e integração", itens: ["APIs REST", "Operações CRUD"] }
+      { nome: "APIs e integração", itens: ["APIs REST", "Operações CRUD"] },
+      { nome: "Inteligência artificial", itens: ["Claude"] }
     ],
     estudando: {
       titulo: "Atualmente estudando",
@@ -54,7 +56,8 @@ const PORTFOLIO = {
       titulo: "Vitrine Studio",
       tipo: "Ferramenta que faz sites",
       diferente: "Não é um site: é o programa que monta sites. Os projetos Latemia e N1 Fitness, mais abaixo, são sites prontos, cada um de um negócio só.",
-      frase: "Um programa que criei para fazer o site de um pequeno negócio em poucos minutos, sem programar do zero para cada cliente.",
+      autoria: "A ideia, os pedidos e os testes foram meus. O código foi escrito com ajuda de IA.", // quem fez o quê: aparece em todo projeto
+      frase: "Um programa que idealizei para fazer o site de um pequeno negócio em poucos minutos, sem programar do zero para cada cliente.",
       imagem: "assets/vitrine-capa.webp",
       imagemCelular: "assets/vitrine-capa-cel.webp",
       alt: "Tela do Vitrine Studio com os modelos de site e a prévia no celular",
@@ -67,13 +70,15 @@ const PORTFOLIO = {
       feito: [
         { nome: "HTML e CSS", uso: "O visual do programa e dos sites." },
         { nome: "JavaScript", uso: "Faz o site mudar enquanto eu preencho." },
-        { nome: "Node.js", uso: "Roda o programa no meu computador e publica o site." }
+        { nome: "Node.js", uso: "Roda o programa no meu computador e publica o site." },
+        { nome: "Claude", uso: "A IA que escreveu o código a partir dos meus pedidos." }
       ],
-      tecnologias: ["HTML", "CSS", "JavaScript", "Node.js"] // usado na rede de tecnologias
+      tecnologias: ["HTML", "CSS", "JavaScript", "Node.js", "Claude"] // usado na rede de tecnologias
     },
     {
       titulo: "Barbearia",
       subtitulo: "Sistema de agendamento online",
+      autoria: "A ideia, os pedidos e os testes foram meus. O código foi escrito com ajuda de IA.",
       status: "Sistema de demonstração · no ar, com banco de dados",
       descricao: "O cliente escolhe o serviço, o dia e um horário livre. O barbeiro acompanha a agenda, os ganhos e os clientes que já estão na hora de voltar.",
       diferente: "Dá para testar os dois lados: marque um horário como cliente e depois toque em “Ver como barbeiro”, que abre a área dele só para olhar.",
@@ -85,7 +90,7 @@ const PORTFOLIO = {
         "Link para o próprio cliente cancelar",
         "Área do barbeiro com login, agenda, serviços, horários e ganhos do mês"
       ],
-      tecnologias: ["TypeScript", "Node.js", "MariaDB", "HTML", "CSS"],
+      tecnologias: ["TypeScript", "Node.js", "MariaDB", "HTML", "CSS", "Claude"],
       imagem: "assets/barbearia.webp",
       imagemCelular: "assets/barbearia-cel.webp",
       legenda: "Telas do sistema, com dados inventados",
@@ -93,8 +98,31 @@ const PORTFOLIO = {
       demo: "https://agendamento-barbearia-theta.vercel.app"
     },
     {
+      titulo: "Administra Fácil",
+      subtitulo: "Sistema de gestão para pequenos comércios",
+      autoria: "A ideia, os pedidos e os testes foram meus. O código foi escrito com ajuda de IA.",
+      status: "Sistema de demonstração · no ar, sem cadastro",
+      descricao: "Caixa, estoque, financeiro e relatórios de uma loja no mesmo lugar.",
+      diferente: "Faça uma venda no caixa: o estoque baixa, o financeiro recebe e os relatórios são recalculados na hora.",
+      problema: "Quem anota tudo no caderno vende o dia inteiro e, no fim do mês, não sabe se teve lucro.",
+      como: "Roda todo no navegador, sem servidor: o que você digitar fica só no seu aparelho. A loja, as vendas e a chave Pix são inventadas.",
+      funcionalidades: [
+        "Caixa com Pix, cartão e dinheiro, troco e recibo",
+        "Código Pix copia e cola montado no padrão do Banco Central",
+        "Alerta de produto acabando",
+        "Relatório com receita, custo, despesas e lucro estimado, por período"
+      ],
+      tecnologias: ["React", "TypeScript", "Tailwind CSS", "Claude"],
+      imagem: "assets/administra-facil.webp",
+      imagemCelular: "assets/administra-facil-cel.webp",
+      legenda: "Tela de relatórios, com dados inventados",
+      repositorio: "",
+      demo: "https://administra-facil-gamma.vercel.app"
+    },
+    {
       titulo: "SmartStock",
       subtitulo: "Sistema de gerenciamento de estoque",
+      autoria: "Feito por mim e pelo meu grupo da faculdade.",
       status: "Sistema com banco de dados · projeto acadêmico",
       descricao: "Um sistema para controlar o estoque de um pequeno mercado, com login e cadastro de produtos.",
       diferente: "É um sistema interno, com login e banco de dados. Serve para quem trabalha na loja, não para o público.",
@@ -111,6 +139,7 @@ const PORTFOLIO = {
     {
       titulo: "Latemia",
       subtitulo: "Site para pet shop de banho e tosa",
+      autoria: "A ideia, os pedidos e os testes foram meus. O código foi escrito com ajuda de IA.",
       status: "Site de demonstração · foco em animação",
       descricao: "Site de uma página para o pet shop Late Mia, em Belém.",
       diferente: "Conta a história do banho enquanto a pessoa rola a página. O destaque é o movimento, feito com JavaScript.",
@@ -130,6 +159,7 @@ const PORTFOLIO = {
     {
       titulo: "Academia N1 Fitness",
       subtitulo: "Site da academia no Jurunas, Belém",
+      autoria: "A ideia, os pedidos e os testes foram meus. O código foi escrito com ajuda de IA.",
       status: "Site de demonstração · foco em informação",
       descricao: "Site de uma página para a Academia N1 Fitness, no Jurunas, em Belém.",
       diferente: "É o mais direto: modalidades, horários, mapa e WhatsApp, só com HTML e CSS.",

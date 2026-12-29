@@ -54,7 +54,7 @@
     todos(".cat", cats).forEach((c) => c.classList.add("fx-em-cena"));
   }
   const intro = um("#tecnologias .intro");
-  if (intro) intro.textContent = "O que já usei, ligado aos projetos.";
+  if (intro) intro.textContent = "O que aparece nos projetos. No SmartStock, usado por mim e pelo grupo. Nos outros, com ajuda de IA.";
 
   const principal = um("#destaque article"), outros = todos("#etapas > .fx-etapa");
   if (principal && outros.length) {
