@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   const capa = document.querySelector(".vit-capa");
+  if (matchMedia("(max-width: 860px)").matches) return; // no celular, a foto aparece direto
   if (!capa || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const letras = [..."Vitrine Studio"].map((l, i) => `<span style="--i:${i}">${l === " " ? "&nbsp;" : l}</span>`).join("");
   const DESENHO = `<svg viewBox="0 0 256 256"><defs><clipPath id="ab-q"><rect x="8" y="8" width="240" height="240" rx="56"/></clipPath></defs>

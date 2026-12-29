@@ -85,7 +85,8 @@
     if (D.disponibilidade) $("disp-txt").textContent = D.disponibilidade; else $("disp").remove();
     $("nome").textContent = D.nomeCurto;
     $("papel").textContent = D.papel;
-    $("frase").textContent = D.frase;
+    const fortes = D.fraseDestaque || [];
+    $("frase").append(...(fortes.length ? D.frase.split(new RegExp("(" + fortes.join("|") + ")")) : [D.frase]).map((t) => (fortes.includes(t) ? h("strong", { style: "--i:" + fortes.indexOf(t), text: t }) : t)));
     $("acoes").append(
       h("a", { class: "btn primario", href: "#projetos", text: "Ver projetos" }),
       botao(L.curriculo, "Currículo", "", "doc"),
@@ -113,8 +114,12 @@
     const m = ordem.length;
     const tAng = new Map(ordem.map((t, i) => [t, -90 + 360 / (2 * m) + (i * 360) / m]));
 
-    const g = s("g");
+    // a luz das linhas nasce no centro e some na borda
+    const luz = s("radialGradient", { id: "hr-luz", gradientUnits: "userSpaceOnUse", cx: C, cy: C, r: RT });
+    [[".35", "#e8b44a", ".6"], [".62", "#a98a55", ".42"], ["1", "#8a7f6d", ".2"]].forEach(([o, c, a]) => luz.append(s("stop", { offset: o, "stop-color": c, "stop-opacity": a })));
+    const g = s("g", {}, s("defs", {}, luz));
     g.append(
+      s("circle", { class: "hr-orbita", cx: C, cy: C, r: RT }),
       s("circle", { class: "hr-anel a", cx: C, cy: C, r: RP + 58 }),
       s("circle", { class: "hr-anel b", cx: C, cy: C, r: RT + 40 })
     );
@@ -123,17 +128,18 @@
     let k = 0;
     const atraso = () => (0.1 + k++ * 0.05).toFixed(2) + "s";
     const dstr = (a, b) => "M" + a[0].toFixed(1) + " " + a[1].toFixed(1) + "L" + b[0].toFixed(1) + " " + b[1].toFixed(1);
-    const linha = (a, b, cls, ps, pulso) => {
-      const d = dstr(a, b);
+    // sai reta do projeto e chega reta na tecnologia, com uma curva suave no meio
+    const curva = (ga, gb) => "M" + [pos(ga, RP), pos(ga, RP + 62), pos(gb, RT - 84), pos(gb, RT)].map((p, i) => (i === 1 ? "C" : "") + p.map((v) => v.toFixed(1)).join(" ")).join(" ");
+    const linha = (d, cls, ps, pulso) => {
       const el = s("path", { class: "hr-ln " + cls, d, pathLength: "1", style: "--d:" + atraso() });
       g.append(el); todos.push({ el, ps });
       if (pulso) pulsos.push(d);
       return el;
     };
     const eu = [C, C];
-    P.forEach((_, i) => linha(eu, pos(pAng[i], RP), "eu", [i], true));
-    ligadas.forEach((t, ti) => t.proj.forEach((i, j) => linha(pos(pAng[i], RP), pos(tAng.get(t), RT), "", [i], j === 0 && ti % 2 === 0)));
-    soltas.forEach((t) => linha(eu, pos(tAng.get(t), RT), "solta", []));
+    P.forEach((_, i) => linha(dstr(eu, pos(pAng[i], RP)), "eu", [i], true));
+    ligadas.forEach((t, ti) => t.proj.forEach((i, j) => linha(curva(pAng[i], tAng.get(t)), "tec", [i], j === 0 && ti % 2 === 0)));
+    soltas.forEach((t) => linha(dstr(eu, pos(tAng.get(t), RT)), "solta", []));
 
     const no = (xy, ang, r, texto, cls, ps) => {
       const c = Math.cos(rad(ang));
@@ -147,7 +153,7 @@
       g.append(grupo); todos.push({ el: grupo, ps });
     };
     P.forEach((p, i) => no(pos(pAng[i], RP), pAng[i], 6.5, p.titulo, "proj", [i]));
-    ordem.forEach((t) => no(pos(tAng.get(t), RT), tAng.get(t), 4.5, t.rotulo, "", t.proj));
+    ordem.forEach((t) => no(pos(tAng.get(t), RT), tAng.get(t), 3 + Math.min(t.proj.length, 6) * 0.7, t.rotulo, "tec", t.proj) /* quanto mais projetos usam, maior o ponto */);
 
     pulsos.forEach((d, i) => g.append(s("path", { class: "hr-pulso", d, pathLength: "1", style: "--d:" + (2.6 + i * 0.85).toFixed(2) + "s" })));
     g.append(s("circle", { class: "hr-halo", cx: C, cy: C, r: 24 }), s("circle", { class: "hr-eu", cx: C, cy: C, r: 10 }));
@@ -165,8 +171,17 @@
         el.classList.toggle("acende", meu);
       });
     };
-    svg.addEventListener("pointerover", (e) => { const h = e.target.closest && e.target.closest(".hr-hit"); if (h) foco(+h.dataset.i); });
-    svg.addEventListener("pointerleave", () => foco(null));
+    // sozinha, a teia mostra um projeto por vez; o mouse assume quando chega
+    let vez = -1, mouse = false;
+    const passeio = () => {
+      if (mouse || document.hidden || svg.classList.contains("pausa")) return;
+      vez = (vez + 1) % (n + 1); // a última volta deixa a teia inteira acesa
+      svg.classList.add("passeio");
+      foco(vez === n ? null : vez);
+    };
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setTimeout(() => { passeio(); setInterval(passeio, 3200); }, 5200);
+    svg.addEventListener("pointerover", (e) => { const h = e.target.closest && e.target.closest(".hr-hit"); if (h) { mouse = true; svg.classList.remove("passeio"); foco(+h.dataset.i); } });
+    svg.addEventListener("pointerleave", () => { mouse = false; foco(null); });
 
     // desenha ao carregar; pausa as animações quando a rede sai da tela
     requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.add("pronto")));
@@ -186,6 +201,7 @@
       img.onerror = () => fig.remove();
       return fig;
     };
+    const contexto = (itens, cls) => h("div", { class: cls }, itens.map((c) => h("p", {}, h("strong", { text: c.titulo + " " }), c.texto)));
     let filme = null;
     if (p.video) { // sem vídeo, ou se o arquivo não abrir, nada aparece
       const v = h("video", { src: p.video, poster: p.imagem, controls: "", playsinline: "", preload: "metadata", "aria-label": "Vídeo do " + p.titulo });
@@ -198,7 +214,9 @@
       h("p", { class: "vit-frase", text: p.frase }),
       p.diferente && h("p", { class: "vit-dif", text: p.diferente }),
       p.autoria && h("p", { class: "autoria" }, h("strong", { text: "Quem fez: " }), p.autoria),
+      p.contexto && contexto(p.contexto.slice(0, 1), "vit-contexto"),
       foto(p, "vit-capa", "2168", "1120"),
+      p.contexto && contexto(p.contexto.slice(1), "vit-contexto mais-contexto"),
       filme,
       h("h4", { class: "vit-sec", text: "Como funciona" }),
       p.passosIntro && h("p", { class: "vit-intro", text: p.passosIntro }),

@@ -151,10 +151,39 @@
 }
 @media (min-width: 1100px) {
   /* Vitrine Studio: texto de um lado, programa do outro */
-  #destaque > article:has(.vit-t):not([hidden]) { display: grid; grid-template-columns: minmax(0, .5fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; column-gap: var(--s5); }
+  #destaque > article:has(.vit-t):not([hidden]) { display: grid; grid-template-columns: minmax(0, .5fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto; column-gap: var(--s5); }
   :where(#destaque > article:has(.vit-t) > *) { grid-column: 1 / -1; }
-  .vit article > .vit-t, .vit article > .vit-frase, .vit article > .autoria { grid-column: 1; align-self: start; }
+  .vit article > .vit-t, .vit article > .vit-frase, .vit article > .autoria, .vit article > .vit-contexto { grid-column: 1; align-self: start; }
   .vit article > .vit-t { margin-top: 0; }
-  .vit article > .vit-capa.vit-capa { grid-column: 2; grid-row: 1 / 4; margin-top: 0; }
-  .vit article > .ab-outra.ab-outra { grid-column: 2; grid-row: 4; }
+  .vit article > .vit-capa.vit-capa { grid-column: 2; grid-row: 1 / 5; margin-top: 0; align-self: start; }
+  .vit article > .ab-outra.ab-outra { grid-column: 2; grid-row: 5; }
 }
+
+/* O que a foto do Vitrine Studio não conta */
+.vit-contexto { display: grid; gap: 12px; margin-top: var(--s3); max-width: 40em; color: var(--soft); }
+@media (min-width: 1100px) {
+  .vit article > .mais-contexto.mais-contexto { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); gap: var(--s5); margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--ln); max-width: none; }
+  .mais-contexto strong { display: block; margin-bottom: 4px; }
+}
+@media (min-width: 1600px) {
+  #destaque > article:has(.vit-t):not([hidden]) { grid-template-columns: minmax(0, .6fr) minmax(0, 1fr); }
+  .vit article > .vit-frase, .vit article > .autoria, .vit article > .vit-contexto:not(.mais-contexto) { font-size: 1.15rem; }
+}
+.vit-contexto strong { color: var(--ink); font-weight: 600; }
+
+/* A teia do início: curvas, luz que sai do centro e pontos que crescem com o uso */
+.hr-orbita { fill: none; stroke: var(--ln); stroke-width: 1; }
+.hr-ln.tec { stroke: url(#hr-luz); stroke-width: 1.3; }
+.hr-ln.tec.acende { stroke: var(--ouro); stroke-width: 1.7; }
+.hr-no.tec { fill: var(--soft); stroke: var(--bg); stroke-width: 3; paint-order: stroke; }
+.hr-g.acende .hr-no.tec { fill: var(--ouro); stroke: var(--bg); }
+.hr-g.acende .hr-no.proj { fill: var(--ouro); }
+.hr-g, .hr-ln { transition-duration: .6s; }
+.hr-ln { transition: stroke-dashoffset 1.2s var(--ease) var(--d, 0s), opacity .6s ease, stroke .6s ease; }
+.hr-no { transition: opacity .6s ease var(--d, 0s), fill .4s ease, stroke .4s ease; }
+
+/* As áreas de estudo saltam aos olhos dentro da própria frase */
+#frase strong { color: #f2c45a; font-weight: 600; animation: acender .7s ease calc(1.1s + var(--i, 0) * .35s) backwards; }
+@keyframes acender { from { color: var(--soft); } 45% { color: #fff3cf; } }
+@media (prefers-reduced-motion: reduce) { #frase strong { animation: none; } }
+.hr-svg.passeio .apagar { opacity: .42; }
