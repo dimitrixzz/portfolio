@@ -57,7 +57,13 @@ const PORTFOLIO = {
       tipo: "Ferramenta que faz sites",
       diferente: "Não é um site: é o programa que monta sites.",
       autoria: "A ideia, os pedidos e os testes foram meus. O código foi escrito com ajuda de IA.", // quem fez o quê: aparece em todo projeto
-      frase: "Um programa que idealizei para achar pequenos negócios, chamar no WhatsApp e montar o site deles em poucos minutos. Muito comércio pequeno não tem site, e fazer um do zero para cada cliente toma tempo. Aqui fica tudo em um lugar só: ele acha o negócio, guarda em que pé está cada conversa e monta o site, que pode mudar de cores e letras para dois clientes não receberem iguais.",
+      frase: "Um programa que idealizei para achar pequenos negócios, chamar no WhatsApp e montar o site deles em poucos minutos.",
+      contexto: [ // o que a foto sozinha não conta
+        { titulo: "O problema:", texto: "Muito comércio pequeno não tem site, e fazer um do zero para cada cliente toma tempo. Eu queria achar, conversar e entregar sem trocar de programa." },
+        { titulo: "O que ele resolve:", texto: "O programa acha o negócio, guarda em que pé está cada conversa e monta o site já com o botão do WhatsApp." },
+        { titulo: "Um site diferente para cada um:", texto: "Ele pode trocar cores, letras e a ordem das partes, para dois clientes não receberem sites iguais. Atende seis tipos de negócio, de barbearia a dentista." },
+        { titulo: "Onde roda:", texto: "No meu computador. O cliente recebe só o link do site pronto." }
+      ],
       imagem: "assets/vitrine-capa.webp",
       imagemCelular: "assets/vitrine-capa-cel.webp",
       alt: "Tela do Vitrine Studio com os modelos de site e a prévia no celular",
