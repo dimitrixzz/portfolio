@@ -85,7 +85,9 @@
     mostrar(0);
   }
 
-  todos(".painel-proj .mais").forEach((d) => {
+  // Os detalhes de todo projeto já vêm abertos; quem quiser, oculta
+  todos("#destaque .mais").forEach((d) => {
+    d.open = true;
     const nome = () => { um("summary", d).textContent = d.open ? "Ocultar detalhes" : "Ver detalhes"; };
     d.addEventListener("toggle", nome);
     nome();
