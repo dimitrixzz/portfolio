@@ -128,8 +128,6 @@
     let k = 0;
     const atraso = () => (0.1 + k++ * 0.05).toFixed(2) + "s";
     const dstr = (a, b) => "M" + a[0].toFixed(1) + " " + a[1].toFixed(1) + "L" + b[0].toFixed(1) + " " + b[1].toFixed(1);
-    // sai reta do projeto e chega reta na tecnologia, com uma curva suave no meio
-    const curva = (ga, gb) => "M" + [pos(ga, RP), pos(ga, RP + 62), pos(gb, RT - 84), pos(gb, RT)].map((p, i) => (i === 1 ? "C" : "") + p.map((v) => v.toFixed(1)).join(" ")).join(" ");
     const linha = (d, cls, ps, pulso) => {
       const el = s("path", { class: "hr-ln " + cls, d, pathLength: "1", style: "--d:" + atraso() });
       g.append(el); todos.push({ el, ps });
@@ -138,7 +136,7 @@
     };
     const eu = [C, C];
     P.forEach((_, i) => linha(dstr(eu, pos(pAng[i], RP)), "eu", [i], true));
-    ligadas.forEach((t, ti) => t.proj.forEach((i, j) => linha(curva(pAng[i], tAng.get(t)), "tec", [i], j === 0 && ti % 2 === 0)));
+    ligadas.forEach((t, ti) => t.proj.forEach((i, j) => linha(dstr(pos(pAng[i], RP), pos(tAng.get(t), RT)), "tec", [i], j === 0 && ti % 2 === 0)));
     soltas.forEach((t) => linha(dstr(eu, pos(tAng.get(t), RT)), "solta", []));
 
     const no = (xy, ang, r, texto, cls, ps) => {

@@ -171,7 +171,7 @@
 }
 .vit-contexto strong { color: var(--ink); font-weight: 600; }
 
-/* A teia do início: curvas, luz que sai do centro e pontos que crescem com o uso */
+/* A teia do início: luz que sai do centro e pontos que crescem com o uso */
 .hr-orbita { fill: none; stroke: var(--ln); stroke-width: 1; }
 .hr-ln.tec { stroke: url(#hr-luz); stroke-width: 1.3; }
 .hr-ln.tec.acende { stroke: var(--ouro); stroke-width: 1.7; }
@@ -187,3 +187,6 @@
 @keyframes acender { from { color: var(--soft); } 45% { color: #fff3cf; } }
 @media (prefers-reduced-motion: reduce) { #frase strong { animation: none; } }
 .hr-svg.passeio .apagar { opacity: .42; }
+
+/* No celular, as palavras em destaque ficam brancas */
+@media (max-width: 860px) { #frase strong { color: var(--ink); } }

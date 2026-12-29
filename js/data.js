@@ -11,7 +11,7 @@ const PORTFOLIO = {
   disponibilidade: "Disponível para estágio", // aviso acima do nome (vazio oculta)
   frase:
     "Crio projetos web, parte deles com ajuda de IA. Hoje estudo Java e Spring Boot para criar sistemas mais completos, e Linux e cibersegurança para aprender a proteger o que construo.",
-  fraseDestaque: ["Java", "Spring Boot", "Linux", "cibersegurança"], // palavras da frase que aparecem mais fortes
+  fraseDestaque: ["Java", "Spring Boot", "Linux"], // palavras da frase que aparecem mais fortes
 
   links: {
     github: "https://github.com/dimitrixzz",
