@@ -86,7 +86,7 @@
     $("nome").textContent = D.nomeCurto;
     $("papel").textContent = D.papel;
     const fortes = D.fraseDestaque || [];
-    $("frase").append(...(fortes.length ? D.frase.split(new RegExp("(" + fortes.join("|") + ")")) : [D.frase]).map((t) => (fortes.includes(t) ? h("strong", { style: "--i:" + fortes.indexOf(t), text: t }) : t)));
+    $("frase").append(...(fortes.length ? D.frase.split(new RegExp("(" + fortes.join("|") + ")")) : [D.frase]).map((t) => (fortes.includes(t) ? h("strong", { text: t }) : t)));
     $("acoes").append(
       h("a", { class: "btn primario", href: "#projetos", text: "Ver projetos" }),
       botao(L.curriculo, "Currículo", "", "doc"),

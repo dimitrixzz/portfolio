@@ -183,9 +183,7 @@
 .hr-no { transition: opacity .6s ease var(--d, 0s), fill .4s ease, stroke .4s ease; }
 
 /* As áreas de estudo saltam aos olhos dentro da própria frase */
-#frase strong { color: #f2c45a; font-weight: 600; animation: acender .7s ease calc(1.1s + var(--i, 0) * .35s) backwards; }
-@keyframes acender { from { color: var(--soft); } 45% { color: #fff3cf; } }
-@media (prefers-reduced-motion: reduce) { #frase strong { animation: none; } }
+#frase strong { color: #f2c45a; font-weight: 600; }
 .hr-svg.passeio .apagar { opacity: .42; }
 
 /* No celular, as palavras em destaque ficam brancas */
