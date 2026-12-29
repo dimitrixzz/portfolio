@@ -22,7 +22,7 @@ const PORTFOLIO = {
 
   sobre: [
     "Sou estudante de Ciência da Computação e estou construindo minha trajetória como desenvolvedor. Aprendo fazendo: escolho um problema, construo uma solução e depois volto para melhorar o que ficou confuso.",
-    "Uso IA para programar, e prefiro deixar isso claro. Hoje trabalho com o Claude, e também sei usar o Codex e o Grok. O SmartStock foi feito por mim e pelo meu grupo da faculdade. Nos outros projetos, e neste portfólio, eu trouxe a ideia, pedi cada parte, testei e decidi o que ficava. O código foi escrito com ajuda de IA.",
+    "Uso IA, principalmente o Claude, para programar, e prefiro deixar isso claro. O SmartStock foi feito por mim e pelo meu grupo da faculdade. Nos outros projetos, e neste portfólio, eu trouxe a ideia, pedi cada parte, testei e decidi o que ficava. O código foi escrito com ajuda de IA.",
     "Este portfólio mostra onde estou hoje e vai crescer junto comigo."
   ],
   fatos: [
@@ -39,7 +39,7 @@ const PORTFOLIO = {
       { nome: "Back-end", itens: ["Node.js", "TypeScript", "PHP"] },
       { nome: "Bancos de dados", itens: ["MySQL", "MariaDB", "Bancos relacionais"] },
       { nome: "APIs e integração", itens: ["APIs REST", "Operações CRUD"] },
-      { nome: "Inteligência artificial", itens: ["Claude (a que uso hoje)", "Codex", "Grok"] }
+      { nome: "Inteligência artificial", itens: ["Claude"] }
     ],
     estudando: {
       titulo: "Atualmente estudando",
