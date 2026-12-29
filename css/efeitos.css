@@ -190,3 +190,6 @@
 
 /* No celular, as palavras em destaque ficam brancas */
 @media (max-width: 860px) { #frase strong { color: var(--ink); } }
+
+/* No computador, a frase fica em cinza bem claro, para o dourado saltar */
+@media (min-width: 861px) { #frase { color: #d9d9d9; } }
