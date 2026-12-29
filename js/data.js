@@ -10,7 +10,7 @@ const PORTFOLIO = {
   papel: "Estudante de Ciência da Computação",
   disponibilidade: "Disponível para estágio", // aviso acima do nome (vazio oculta)
   frase:
-    "Crio projetos web, parte deles com ajuda de IA, e estou aprofundando Java, Spring Boot e Docker para desenvolver sistemas cada vez mais completos.",
+    "Crio projetos web, parte deles com ajuda de IA, e estou aprofundando Java e Spring Boot para desenvolver sistemas cada vez mais completos.",
 
   links: {
     github: "https://github.com/dimitrixzz",
@@ -43,7 +43,7 @@ const PORTFOLIO = {
     ],
     estudando: {
       titulo: "Atualmente estudando",
-      itens: ["Java", "Spring Boot", "Docker", "Arquitetura de aplicações", "Linux", "Cibersegurança"],
+      itens: ["Java", "Spring Boot", "Arquitetura de aplicações", "Linux", "Cibersegurança"],
       nota: "Em aprendizado. Ainda não são tecnologias que domino."
     }
   },
@@ -181,7 +181,6 @@ const PORTFOLIO = {
   jornada: [
     { titulo: "Java", texto: "Aprofundando a linguagem e a orientação a objetos." },
     { titulo: "Spring Boot", texto: "Aprendendo a construir aplicações e APIs com o framework." },
-    { titulo: "Docker", texto: "Estudando containers para empacotar e executar aplicações." },
     { titulo: "APIs e arquitetura", texto: "Organizando melhor as aplicações, a partir do que já fiz com Node.js e APIs REST." },
     { titulo: "Linux e cibersegurança", texto: "Começando pelo terminal do Linux e pelos fundamentos de segurança de redes." }
   ],
