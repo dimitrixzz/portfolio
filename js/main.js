@@ -201,6 +201,7 @@
       foto(p, "vit-capa", "2168", "1120"),
       filme,
       h("h4", { class: "vit-sec", text: "Como funciona" }),
+      p.passosIntro && h("p", { class: "vit-intro", text: p.passosIntro }),
       h("ol", { class: "vit-passos" }, p.passos.map((e, i) => {
         // um passo aberto por vez: a foto grande troca, em vez de ocupar a página
         const bt = h("button", { type: "button", "aria-expanded": String(i === 0) }, h("span", { class: "vit-n", "aria-hidden": "true", text: String(i + 1) }), e.titulo);

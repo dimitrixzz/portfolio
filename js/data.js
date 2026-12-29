@@ -61,10 +61,14 @@ const PORTFOLIO = {
       imagemCelular: "assets/vitrine-capa-cel.webp",
       alt: "Tela do Vitrine Studio com os modelos de site e a prévia no celular",
       video: "", // opcional: "assets/vitrine-os.mp4" (vazio não mostra nada)
+      passosIntro: "O caminho inteiro de um cliente, do primeiro contato ao site no ar. Toque em cada passo para ver como é.",
       passos: [
-        { titulo: "Chamar no WhatsApp", texto: "O programa sugere negócios da cidade e escreve a mensagem com o nome de cada um. Ele abre a conversa e eu só aperto enviar.", imagem: "assets/vitrine-whatsapp.webp", alt: "Mensagem pronta para uma barbearia inventada, com o botão Abrir WhatsApp" },
-        { titulo: "Acompanhar a lista", texto: "Quem falta abordar, quem já recebeu mensagem e quem já cobrei. Depois de dois dias, ele avisa que é hora de cobrar.", imagem: "assets/vitrine-lista.webp", alt: "Lista de clientes inventados, separada em Hora de cobrar e Já cobrei" },
-        { titulo: "Publicar o site", texto: "Preencho os dados do cliente, e um botão coloca o site na internet e gera o link.", imagem: "assets/vitrine-publicar.webp", alt: "Tela com o botão Publicar e gerar link" }
+        { titulo: "Achar o negócio", texto: "Escolho o tipo, como barbearia ou pet shop, e o programa sugere cinco nomes da cidade. Eu confiro quem ainda não tem site.", imagem: "assets/vitrine-encontrar.webp", alt: "Busca de negócios por tipo e bairro" },
+        { titulo: "Chamar no WhatsApp", texto: "A mensagem já vem pronta, com o nome do negócio. O programa abre a conversa e eu só aperto enviar.", imagem: "assets/vitrine-whatsapp.webp", alt: "Mensagem pronta para uma barbearia inventada, com o botão Abrir WhatsApp" },
+        { titulo: "Acompanhar a resposta", texto: "A lista separa quem falta abordar, quem já recebeu mensagem e quem já cobrei. Depois de dois dias, avisa que é hora de cobrar.", imagem: "assets/vitrine-lista.webp", alt: "Lista de clientes inventados, separada em Hora de cobrar e Já cobrei" },
+        { titulo: "Escolher o modelo", texto: "Quando o cliente se interessa, escolho um dos 12 modelos. Há dois para cada tipo de negócio: um curto e um completo.", imagem: "assets/vitrine-modelo.webp", alt: "Modelos de site para barbearia e pet shop" },
+        { titulo: "Montar o site", texto: "Preencho nome, contato, textos, cores e fotos. O site muda na hora, ao lado, do jeito que o cliente vai ver no celular.", imagem: "assets/vitrine-montar.webp", alt: "Formulário com os dados do negócio e o site pronto ao lado, num celular" },
+        { titulo: "Publicar o site", texto: "Um botão coloca o site na internet e gera o link. Depois é só mandar para o cliente pelo WhatsApp.", imagem: "assets/vitrine-publicar.webp", alt: "Tela com o botão Publicar e gerar link" }
       ],
       feito: [
         { nome: "HTML e CSS", uso: "O visual do programa e dos sites." },
