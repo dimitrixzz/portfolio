@@ -29,7 +29,7 @@ const PORTFOLIO = {
   fatos: [
     { rotulo: "Nome", valor: "Dimitri de Macedo Seifert da Silva" },
     { rotulo: "Formação", valor: "Ciência da Computação (cursando)" },
-    { rotulo: "Instituição", valor: "Unama" },
+    { rotulo: "Instituição", valor: "UNAMA (Universidade da Amazônia)" },
     { rotulo: "Previsão de conclusão", valor: "2029" },
     { rotulo: "Localização", valor: "Belém, Pará" }
   ],
