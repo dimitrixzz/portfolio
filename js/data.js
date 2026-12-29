@@ -54,7 +54,7 @@ const PORTFOLIO = {
       destaque: true,
       titulo: "Vitrine Studio",
       tipo: "Ferramenta que faz sites",
-      diferente: "Não é um site: é o programa que monta sites. Os projetos Latemia e N1 Fitness, mais abaixo, são sites prontos, cada um de um negócio só.",
+      diferente: "Não é um site: é o programa que monta sites.",
       autoria: "A ideia, os pedidos e os testes foram meus. O código foi escrito com ajuda de IA.", // quem fez o quê: aparece em todo projeto
       frase: "Um programa que idealizei para achar pequenos negócios, chamar no WhatsApp e montar o site deles em poucos minutos.",
       imagem: "assets/vitrine-capa.webp",
