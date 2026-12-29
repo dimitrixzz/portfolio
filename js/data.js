@@ -56,15 +56,15 @@ const PORTFOLIO = {
       tipo: "Ferramenta que faz sites",
       diferente: "Não é um site: é o programa que monta sites. Os projetos Latemia e N1 Fitness, mais abaixo, são sites prontos, cada um de um negócio só.",
       autoria: "A ideia, os pedidos e os testes foram meus. O código foi escrito com ajuda de IA.", // quem fez o quê: aparece em todo projeto
-      frase: "Um programa que idealizei para fazer o site de um pequeno negócio em poucos minutos, sem programar do zero para cada cliente.",
+      frase: "Um programa que idealizei para achar pequenos negócios, chamar no WhatsApp e montar o site deles em poucos minutos.",
       imagem: "assets/vitrine-capa.webp",
       imagemCelular: "assets/vitrine-capa-cel.webp",
       alt: "Tela do Vitrine Studio com os modelos de site e a prévia no celular",
       video: "", // opcional: "assets/vitrine-os.mp4" (vazio não mostra nada)
       passos: [
-        { titulo: "Encontrar", texto: "Escolho o tipo de negócio e o programa sugere nomes para eu conferir se já têm site.", imagem: "assets/vitrine-encontrar.webp", alt: "Busca de negócios por tipo e bairro" },
-        { titulo: "Personalizar", texto: "Escrevo o nome, o contato e os serviços. O site muda na hora, ao lado.", imagem: "assets/vitrine-personalizar.webp", alt: "Formulário com o nome e o slogan de uma barbearia de exemplo" },
-        { titulo: "Publicar", texto: "Um botão coloca o site na internet e gera o link para mandar ao cliente.", imagem: "assets/vitrine-publicar.webp", alt: "Tela com o botão Publicar e gerar link" }
+        { titulo: "Chamar no WhatsApp", texto: "O programa sugere negócios da cidade e escreve a mensagem com o nome de cada um. Ele abre a conversa e eu só aperto enviar.", imagem: "assets/vitrine-whatsapp.webp", alt: "Mensagem pronta para uma barbearia inventada, com o botão Abrir WhatsApp" },
+        { titulo: "Acompanhar a lista", texto: "Quem falta abordar, quem já recebeu mensagem e quem já cobrei. Depois de dois dias, ele avisa que é hora de cobrar.", imagem: "assets/vitrine-lista.webp", alt: "Lista de clientes inventados, separada em Hora de cobrar e Já cobrei" },
+        { titulo: "Publicar o site", texto: "Preencho os dados do cliente, e um botão coloca o site na internet e gera o link.", imagem: "assets/vitrine-publicar.webp", alt: "Tela com o botão Publicar e gerar link" }
       ],
       feito: [
         { nome: "HTML e CSS", uso: "O visual do programa e dos sites." },

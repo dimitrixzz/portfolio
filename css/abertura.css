@@ -1,0 +1,29 @@
+/* Abertura do Vitrine Studio sobre a foto principal (js/abertura.js). Cores e tempos iguais aos do programa. */
+.vit .vit-capa { position: relative; overflow: hidden; }
+.ab { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; container-type: size; background: radial-gradient(closest-side, rgba(86, 101, 224, .34), transparent) center / 90% 130% no-repeat #10121d; color: #eceef8; cursor: pointer; transition: opacity .5s; }
+.ab-saindo { opacity: 0; }
+.ab svg { width: 34cqh; overflow: visible; filter: drop-shadow(0 4cqh 5cqh rgba(20, 26, 61, .35)); }
+.ab svg * { transform-box: fill-box; transform-origin: center; }
+.ab b { margin-top: 5cqh; font: 700 max(26px, 9cqh)/1.1 "Bricolage Grotesque", var(--f-disp); letter-spacing: -.02em; }
+.ab b span { display: inline-block; }
+.ab i { width: 30cqh; height: 3px; margin-top: 7cqh; border-radius: 3px; background: linear-gradient(#ffd23f, #ffd23f) left / 100% 100% no-repeat rgba(255, 255, 255, .12); }
+.ab .ab-parede, .ab .ab-porta { transform-origin: bottom; }
+.ab-brilho { opacity: .28; }
+.ab:not(.ab-tocando) > * { visibility: hidden; }
+.ab-tocando .ab-base { animation: ab-brotar .6s cubic-bezier(.34, 1.56, .64, 1) both; }
+.ab-tocando .ab-parede { animation: ab-erguer .5s .3s cubic-bezier(.22, 1, .36, 1) both; }
+.ab-tocando .ab-porta { animation: ab-erguer .4s .7s cubic-bezier(.22, 1, .36, 1) both; }
+.ab-tocando .ab-toldo { animation: ab-cair .6s .5s cubic-bezier(.34, 1.56, .64, 1) both; }
+.ab-tocando .ab-luz { animation: ab-acender .5s 1.6s ease-out both; }
+.ab-tocando .ab-brilho { animation: ab-passar .9s 1.9s cubic-bezier(.45, 0, .25, 1) both; }
+.ab-tocando b span { animation: ab-subir .55s calc(.85s + var(--i) * 45ms) cubic-bezier(.34, 1.56, .64, 1) both; }
+.ab-tocando i { animation: ab-encher 1.7s 1.3s cubic-bezier(.45, 0, .25, 1) both; }
+@keyframes ab-passar { from { translate: 0 0; } to { translate: 440px 0; } }
+@keyframes ab-acender { from { opacity: 0; } }
+@keyframes ab-brotar { from { opacity: 0; transform: scale(.4) rotate(-12deg); } }
+@keyframes ab-erguer { from { opacity: 0; transform: scaleY(0); } }
+@keyframes ab-cair { from { opacity: 0; transform: translateY(-70px); } }
+@keyframes ab-subir { from { opacity: 0; transform: translateY(14px); } }
+@keyframes ab-encher { from { background-size: 0 100%; } }
+.ab-outra { display: block; min-height: 44px; margin: 4px 0 0 auto; padding: 0; border: 0; background: none; color: var(--soft); font: inherit; font-size: .9375rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.ab-outra:hover { color: var(--ink); }

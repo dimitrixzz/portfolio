@@ -201,9 +201,14 @@
       foto(p, "vit-capa", "2168", "1120"),
       filme,
       h("h4", { class: "vit-sec", text: "Como funciona" }),
-      h("ol", { class: "vit-passos" }, p.passos.map((e, i) => h("li", {},
-        foto(e, "vit-img", "1056", "941"),
-        h("div", {}, h("h5", {}, h("span", { class: "vit-n", "aria-hidden": "true", text: String(i + 1) }), e.titulo), h("p", { text: e.texto }))))),
+      h("ol", { class: "vit-passos" }, p.passos.map((e, i) => {
+        // um passo aberto por vez: a foto grande troca, em vez de ocupar a página
+        const bt = h("button", { type: "button", "aria-expanded": String(i === 0) }, h("span", { class: "vit-n", "aria-hidden": "true", text: String(i + 1) }), e.titulo);
+        bt.onclick = () => bt.closest("ol").querySelectorAll("button").forEach((b) => b.setAttribute("aria-expanded", String(b === bt)));
+        const fig = foto(e, "vit-img", "1056", "941");
+        fig.removeAttribute("data-fx");
+        return h("li", {}, h("h5", {}, bt), h("p", { text: e.texto }), fig);
+      })),
       h("h4", { class: "vit-sec", text: "Como foi feito" }),
       h("dl", { class: "vit-feito" }, p.feito.map((f) => h("div", {}, h("dt", { text: f.nome }), h("dd", { text: f.uso }))))));
   }

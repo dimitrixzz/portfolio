@@ -197,11 +197,18 @@ picture { display: contents; }
 .vit .vit-video { margin-top: var(--s5); }
 .vit-video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
 .vit-sec { margin: var(--s6) 0 var(--s4); font: 800 var(--t2)/1.1 var(--f-disp); letter-spacing: -.01em; text-transform: uppercase; }
-.vit-passos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+.vit-passos { position: relative; min-height: calc(58cqw * .891); padding-right: calc(58cqw + var(--s4)); display: flex; flex-direction: column; justify-content: center; }
+#destaque > article:has(.vit-t) { container-type: inline-size; }
+.vit-passos li { border-top: 1px solid var(--ln2); }
+.vit-passos li:last-child { border-bottom: 1px solid var(--ln2); }
+.vit-passos button { display: flex; align-items: baseline; gap: 14px; width: 100%; padding: 20px 0; border: 0; background: none; color: var(--soft); font: inherit; text-align: left; cursor: pointer; }
+.vit-passos button:hover, .vit-passos button[aria-expanded="true"] { color: var(--ink); }
+.vit-passos h5:has([aria-expanded="false"]) ~ * { display: none; }
+.vit-passos .vit-img { position: absolute; top: 0; right: 0; width: 58cqw; }
 .vit-img { border: 1px solid var(--ln2); border-radius: 8px; overflow: hidden; }
-.vit-passos h5 { display: flex; align-items: baseline; gap: 12px; margin: var(--s3) 0 0; font: 800 1.25rem/1.2 var(--f-disp); }
+.vit-passos h5 { margin: 0; font: 800 1.25rem/1.2 var(--f-disp); }
 .vit-n { color: var(--ac); }
-.vit-passos p { margin-top: 8px; font-size: 1rem; line-height: 1.55; color: var(--soft); }
+.vit-passos p { margin: -6px 0 22px; font-size: 1rem; line-height: 1.55; color: var(--soft); }
 .vit-feito { margin: 0; }
 .vit-feito div { display: grid; grid-template-columns: minmax(0, 12em) 1fr; gap: var(--s2); padding: 18px 0; border-top: 1px solid var(--ln2); }
 .vit-feito div:last-child { border-bottom: 1px solid var(--ln2); }
@@ -212,12 +219,12 @@ picture { display: contents; }
   .vit-t { font-size: 2.25rem; }
   .vit .vit-capa { margin-top: var(--s3); }
   .vit-sec { margin: var(--s5) 0 var(--s3); }
-  .vit-passos { gap: var(--s3); }
-  .vit-passos h5 { margin-top: var(--s2); }
-  .vit-passos p { margin-top: 4px; }
+  .vit-passos { min-height: 0; padding-right: 0; }
+  .vit-passos button { padding: 16px 0; }
+  .vit-passos p { margin: -4px 0 16px; }
+  .vit-passos .vit-img { position: static; width: auto; margin-bottom: 20px; }
   .vit-feito div { grid-template-columns: 1fr; gap: 2px; padding: 14px 0; }
 }
-@media (max-width: 620px) { .vit-passos { grid-template-columns: 1fr; gap: var(--s4); } }
 
 /* ============================================================
    CENA 2B · OUTROS PROJETOS (pico, cena fixa)
