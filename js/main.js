@@ -199,7 +199,6 @@
       img.onerror = () => fig.remove();
       return fig;
     };
-    const contexto = (itens, cls) => h("div", { class: cls }, itens.map((c) => h("p", {}, h("strong", { text: c.titulo + " " }), c.texto)));
     let filme = null;
     if (p.video) { // sem vídeo, ou se o arquivo não abrir, nada aparece
       const v = h("video", { src: p.video, poster: p.imagem, controls: "", playsinline: "", preload: "metadata", "aria-label": "Vídeo do " + p.titulo });
@@ -212,9 +211,7 @@
       h("p", { class: "vit-frase", text: p.frase }),
       p.diferente && h("p", { class: "vit-dif", text: p.diferente }),
       p.autoria && h("p", { class: "autoria" }, h("strong", { text: "Quem fez: " }), p.autoria),
-      p.contexto && contexto(p.contexto.slice(0, 1), "vit-contexto"),
       foto(p, "vit-capa", "2168", "1120"),
-      p.contexto && contexto(p.contexto.slice(1), "vit-contexto mais-contexto"),
       filme,
       h("h4", { class: "vit-sec", text: "Como funciona" }),
       p.passosIntro && h("p", { class: "vit-intro", text: p.passosIntro }),
