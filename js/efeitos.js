@@ -45,16 +45,18 @@
     if (extras.length) t.insertBefore(recolhe("Ver detalhes", extras), um(":scope > .ramos-rot", t));
   });
 
-  // Tecnologias: a teia já mostra; a lista completa abre quando quiser
+  // Tecnologias: a lista completa já vem aberta; quem quiser, oculta
   const cats = um("#cats");
   if (cats) {
-    const caixa = recolhe("Ver lista completa", []);
+    const caixa = recolhe("Ocultar lista completa", []);
+    caixa.open = true;
+    caixa.addEventListener("toggle", () => { um("summary", caixa).textContent = caixa.open ? "Ocultar lista completa" : "Ver lista completa"; });
     cats.before(caixa);
     caixa.append(cats);
     todos(".cat", cats).forEach((c) => c.classList.add("fx-em-cena"));
   }
   const intro = um("#tecnologias .intro");
-  if (intro) intro.textContent = "O que aparece nos projetos. No SmartStock, usado por mim e pelo grupo. Nos outros, com ajuda de IA.";
+  if (intro) intro.textContent = "Estas são as tecnologias usadas nos meus projetos. O SmartStock eu fiz com o meu grupo da faculdade. Os outros eu fiz com ajuda de IA.";
 
   const principal = um("#destaque article"), outros = todos("#etapas > .fx-etapa");
   if (principal && outros.length) {
