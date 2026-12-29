@@ -25,7 +25,7 @@ h2 { font-size: min(2.25rem, calc((100vw - 2 * var(--gut)) / 9.6)); }
 .passador button { position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
 .passador button::before { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 11px; margin: -5.5px; border-radius: 50%; border: 1.5px solid var(--soft); transition: background .3s, border-color .3s, box-shadow .3s; }
 .passador button:not(:last-child)::after { content: ""; position: absolute; left: calc(50% + 10px); top: 50%; width: 24px; height: 1px; background: var(--ln2); }
-.passador button[aria-current="true"]::before { background: var(--ac); border-color: var(--ac); box-shadow: 0 0 0 5px rgba(224, 75, 63, .18); }
+.passador button[aria-current="true"]::before { background: var(--ac); border-color: var(--ac); box-shadow: 0 0 0 5px rgba(224, 74, 60, .18); }
 
 .linear .etapas {
   display: flex; align-items: flex-start; gap: var(--s2); margin: 0 calc(-1 * var(--gut)); padding: 0 var(--gut);
@@ -51,13 +51,12 @@ h2 { font-size: min(2.25rem, calc((100vw - 2 * var(--gut)) / 9.6)); }
 
 /* ---------- a teia ---------- */
 .tec-topo { margin-bottom: var(--s2); }
-.cats { display: none; }
 .teia { max-width: 480px; margin: 0 calc(-1 * var(--gut)); }
 .teia svg { width: 100%; height: auto; -webkit-tap-highlight-color: transparent; }
-.tm-ln { fill: none; stroke: #4a5362; stroke-width: 1.4; stroke-dasharray: 1; transition: stroke .3s, opacity .3s; }
+.tm-ln { fill: none; stroke: #55493A; stroke-width: 1.4; stroke-dasharray: 1; transition: stroke .3s, opacity .3s; }
 .tm-ln.eu { stroke-dasharray: none; stroke: var(--ac); stroke-width: 1.8; }
 .tm-ln.solta { stroke-dasharray: 3 5; }
-.tm-ln.acende { stroke: var(--ac); stroke-width: 2.3; }
+.tm-ln.acende { stroke: var(--ouro); stroke-width: 2.3; }
 .tm-ln.acende:not(.eu):not(.solta) { animation: tm-corre .6s var(--ease); }
 @keyframes tm-corre { from { stroke-dashoffset: 1; } }
 .tm-g { cursor: pointer; opacity: 0; transition: opacity .4s; outline: none; }
@@ -66,18 +65,18 @@ h2 { font-size: min(2.25rem, calc((100vw - 2 * var(--gut)) / 9.6)); }
 .tm-g.surgiu.apaga { opacity: .22; }
 .tm-no { fill: var(--bg); stroke: var(--soft); stroke-width: 2; transition: stroke .3s, fill .3s; }
 .tm-g.proj .tm-no { stroke: var(--ink); }
-.tm-g.acende .tm-no { stroke: var(--ac); }
-.tm-g[aria-pressed="true"] .tm-no { fill: var(--ac); }
-.tm-anel { fill: none; stroke: var(--ac); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.tm-g.acende .tm-no { stroke: var(--ouro); }
+.tm-g[aria-pressed="true"] .tm-no { fill: var(--ouro); }
+.tm-anel { fill: none; stroke: var(--ouro); opacity: 0; transform-box: fill-box; transform-origin: center; }
 .teia.pronta:not(.tocada) .tm-anel { animation: disp-pulso 2.6s ease-out var(--d, 0s) infinite; }
 .tm-toque { fill: transparent; }
 .tm-g:focus-visible .tm-toque { stroke: var(--ac); stroke-width: 2; }
-.teia text { font: 500 15px var(--f-txt); fill: #c9ccd2; paint-order: stroke; stroke: var(--bg); stroke-width: 6px; stroke-linejoin: round; }
+.teia text { font: 500 15px var(--f-txt); fill: #D3CBBD; paint-order: stroke; stroke: var(--bg); stroke-width: 6px; stroke-linejoin: round; }
 .teia .proj text, .teia .nome { font: 800 15px var(--f-disp); fill: var(--ink); letter-spacing: .05em; text-transform: uppercase; }
 .teia .nome { font-size: 17px; }
 .teia .leg { font: 600 12px var(--f-txt); fill: var(--soft); letter-spacing: .1em; text-transform: uppercase; }
-.tm-eu { fill: var(--ac); }
-.tm-halo { fill: none; stroke: rgba(224, 75, 63, .5); }
+.tm-eu { fill: var(--ouro); }
+.tm-halo { fill: none; stroke: rgb(232 180 74 / .65); }
 .tm-ponta { fill: var(--ac); }
 
 /* ---------- contato ao alcance do polegar ---------- */

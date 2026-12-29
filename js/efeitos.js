@@ -80,9 +80,6 @@
     principal.before(el("div", { className: "abas" }, botoes));
     mostrar = (i) => {
       paineis.forEach((p, j) => { p.hidden = j !== i; });
-      // SmartStock, Latemia e academia já abrem com os detalhes; o botão serve para recolher
-      const mais = i && um(".mais", paineis[i]);
-      if (mais) mais.open = true;
       botoes.forEach((bt, j) => bt.setAttribute("aria-pressed", String(j === i)));
     };
     mostrar(0);

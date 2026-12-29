@@ -22,8 +22,7 @@ const PORTFOLIO = {
 
   sobre: [
     "Sou estudante de Ciência da Computação e estou construindo minha trajetória como desenvolvedor. Aprendo fazendo: escolho um problema, construo uma solução e depois volto para melhorar o que ficou confuso.",
-    "Já tive contato com HTML5, CSS3, JavaScript, Node.js, PHP e MySQL, e já trabalhei com APIs REST e operações CRUD. Agora estou aprofundando Java, Spring Boot e Docker para entender melhor como aplicações completas são organizadas.",
-    "Uso IA, principalmente o Claude, para programar, e prefiro deixar isso claro. O SmartStock foi feito por mim e pelo meu grupo da faculdade. Nos outros projetos, e neste portfólio, eu trouxe a ideia, pedi cada parte, testei e decidi o que ficava. O código foi escrito com ajuda de IA.",
+    "Uso IA para programar, e prefiro deixar isso claro. Hoje trabalho com o Claude, e também sei usar o Codex e o Grok. O SmartStock foi feito por mim e pelo meu grupo da faculdade. Nos outros projetos, e neste portfólio, eu trouxe a ideia, pedi cada parte, testei e decidi o que ficava. O código foi escrito com ajuda de IA.",
     "Este portfólio mostra onde estou hoje e vai crescer junto comigo."
   ],
   fatos: [
@@ -40,11 +39,11 @@ const PORTFOLIO = {
       { nome: "Back-end", itens: ["Node.js", "TypeScript", "PHP"] },
       { nome: "Bancos de dados", itens: ["MySQL", "MariaDB", "Bancos relacionais"] },
       { nome: "APIs e integração", itens: ["APIs REST", "Operações CRUD"] },
-      { nome: "Inteligência artificial", itens: ["Claude"] }
+      { nome: "Inteligência artificial", itens: ["Claude (a que uso hoje)", "Codex", "Grok"] }
     ],
     estudando: {
       titulo: "Atualmente estudando",
-      itens: ["Java", "Spring Boot", "Docker", "Arquitetura de aplicações"],
+      itens: ["Java", "Spring Boot", "Docker", "Arquitetura de aplicações", "Linux", "Cibersegurança"],
       nota: "Em aprendizado. Ainda não são tecnologias que domino."
     }
   },
@@ -183,7 +182,8 @@ const PORTFOLIO = {
     { titulo: "Java", texto: "Aprofundando a linguagem e a orientação a objetos." },
     { titulo: "Spring Boot", texto: "Aprendendo a construir aplicações e APIs com o framework." },
     { titulo: "Docker", texto: "Estudando containers para empacotar e executar aplicações." },
-    { titulo: "APIs e arquitetura", texto: "Organizando melhor as aplicações, a partir do que já fiz com Node.js e APIs REST." }
+    { titulo: "APIs e arquitetura", texto: "Organizando melhor as aplicações, a partir do que já fiz com Node.js e APIs REST." },
+    { titulo: "Linux e cibersegurança", texto: "Começando pelo terminal do Linux e pelos fundamentos de segurança de redes." }
   ],
 
   contato: "Recrutador ou desenvolvedor? Conheça meus projetos e fale comigo. Terei prazer em responder."

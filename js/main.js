@@ -65,7 +65,7 @@
       if (!mapa.has(k)) mapa.set(k, { rotulo: t, proj: [] });
     }));
     const techs = [...mapa.values()];
-    return { ligadas: techs.filter((t) => t.proj.length), soltas: techs.filter((t) => !t.proj.length) };
+    return { ligadas: techs.filter((t) => t.proj.length), soltas: [] }; // o que ainda não tem projeto aparece só na lista completa, para os desenhos ficarem limpos
   }
 
   // Destaque da rede, usado no computador e no celular: com o item "a" escolhido, "x" faz parte das ligações dele?
@@ -289,7 +289,7 @@
   function redeTec() {
     const { ligadas, soltas } = modelo();
     const P = D.projetos, n = P.length;
-    const W = 900, H = 560, eu = [56, 215], XP = 340, XT = 700;
+    const W = 900, H = soltas.length ? 560 : 430, eu = [56, 215], XP = 340, XT = 700;
     const py = P.map((_, i) => (n === 1 ? 215 : 80 + (i * 270) / (n - 1)));
     const media = (t) => t.proj.reduce((a, i) => a + py[i], 0) / t.proj.length;
     const lig = [...ligadas].sort((a, b) => media(a) - media(b));
